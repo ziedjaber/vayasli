@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="120dp"
+    android:viewportWidth="200"
+    android:viewportHeight="120">
+
+    <!-- Interior Background -->
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M0,0h200v120H0z" />
+
+    <!-- Kitchenette Counter -->
+    <path
+        android:fillColor="#334155"
+        android:pathData="M10,50h70v40H10z" />
+    <path
+        android:fillColor="#2463EB"
+        android:pathData="M10,46h70v4H10z" />
+
+    <!-- Window Backlight -->
+    <path
+        android:fillColor="#60A5FA"
+        android:pathData="M100,10h80v70h-80z" />
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M139,10h2v70h-2zM100,44h80v2h-80z" />
+
+    <!-- Bed & Pillows -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M100,65h80v25h-80z" />
+    <path
+        android:fillColor="#93C5FD"
+        android:pathData="M105,60h30v8h-30zM145,60h30v8h-30z" />
+
+    <!-- Floor -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M0,90h200v30H0z" />
+
+    <!-- Warm Lamp -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M85,30h12l-3,-10h-6z" />
+    <path
+        android:fillColor="#CBD5E1"
+        android:pathData="M90,30h2v30h-2z" />
+</vector>

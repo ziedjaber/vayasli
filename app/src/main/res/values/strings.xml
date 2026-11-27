@@ -1,0 +1,130 @@
+<resources>
+    <string name="app_name">VisaStayJob</string>
+    <string name="login">Connexion</string>
+    <string name="badge_visa">Soutien Visa Garanti</string>
+    <string name="hero_title">Ton logement + job étudiant → visa accepté plus facilement</string>
+    <string name="hero_subtitle">La plateforme tout-en-un pour sécuriser votre arrivée en France et obtenir vos attestations indispensables.</string>
+    <string name="btn_start_free">Commencer gratuitement</string>
+    <string name="btn_popular_destinations">Voir destinations populaires</string>
+
+    <!-- Value proposition cards -->
+    <string name="card_housing_title">Logement visa-ready</string>
+    <string name="card_housing_desc">Certificats de résidence garantis acceptés par les consulats et Campus France.</string>
+    <string name="card_jobs_title">Jobs étudiants 20h/sem</string>
+    <string name="card_jobs_desc">Accès exclusif à des offres compatibles avec votre emploi du temps et quotas légaux.</string>
+    <string name="card_tools_title">Outils visa gratuits</string>
+    <string name="card_tools_desc">Générateur de lettre de motivation et checklist personnalisée pour votre dossier.</string>
+
+    <!-- Destinations -->
+    <string name="destinations_title">Destinations phares</string>
+    <string name="see_all">Voir tout</string>
+    <string name="city_paris">Paris</string>
+    <string name="offers_paris">450+ offres</string>
+    <string name="city_lyon">Lyon</string>
+    <string name="offers_lyon">210+ offres</string>
+    <string name="city_bordeaux">Bordeaux</string>
+    <string name="offers_bordeaux">140+ offres</string>
+
+    <!-- Testimonials -->
+    <string name="testimonials_title">Ils ont réussi avec nous</string>
+    <string name="fatou_name">Fatou S.</string>
+    <string name="fatou_sub">Étudiante à la Sorbonne</string>
+    <string name="fatou_quote">"Grâce à VisaStayJob, j\'ai eu mon attestation de logement en 24h. Mon visa a été validé sans aucune question supplémentaire."</string>
+    <string name="lucas_name">Lucas M.</string>
+    <string name="lucas_sub">Master Management, Lyon</string>
+    <string name="lucas_quote">"Le job étudiant trouvé ici paye mon loyer. C\'est rassurant d\'avoir tout de prêt avant même d\'arriver en France."</string>
+
+    <!-- Final CTA -->
+    <string name="cta_title">Prêt à lancer ton projet ?</string>
+    <string name="cta_subtitle">Rejoins 5000+ étudiants qui ont simplifié leurs démarches visa cette année.</string>
+    <string name="cta_button">Créer mon compte gratuit</string>
+
+    <!-- Bottom Nav -->
+    <string name="nav_home">Accueil</string>
+    <string name="nav_home_en">Home</string>
+    <string name="nav_housing">Logements</string>
+    <string name="nav_housing_en">Housing</string>
+    <string name="nav_jobs">Jobs</string>
+    <string name="nav_profile">Profil</string>
+    <string name="nav_profile_en">Profile</string>
+    <string name="nav_visas">Visas</string>
+    <string name="nav_docs">Docs</string>
+    <string name="nav_chat">Chat</string>
+
+    <!-- Onboarding Steps 1-4 -->
+    <string name="step_1_4">STEP 1 OF 4</string>
+    <string name="step_2_4">STEP 2 OF 4</string>
+    <string name="step_3_4">STEP 3 OF 4</string>
+    <string name="step_4_4">STEP 4 OF 4</string>
+    <string name="help">Help</string>
+    <string name="where_heading">Where are you heading?</string>
+    <string name="where_heading_sub">Select your destination country to help us tailor your experience.</string>
+    <string name="country_france">France</string>
+    <string name="country_germany">Germany</string>
+    <string name="country_canada">Canada</string>
+    <string name="country_australia">Australia</string>
+    <string name="btn_continue">Continue</string>
+    <string name="step2_title">Tell us about your plans</string>
+    <string name="edu_level_upper">EDUCATION LEVEL</string>
+    <string name="target_city_upper">TARGET CITY</string>
+    <string name="default_edu_level">Master\'s Degree</string>
+    <string name="step3_title">Your Budget &amp; Arrival</string>
+    <string name="monthly_budget">Monthly Budget</string>
+    <string name="arrival_date">Arrival Date</string>
+    <string name="default_budget">€1,200</string>
+    <string name="default_arrival_date">September 1, 2024</string>
+    <string name="step4_title">Final Details</string>
+    <string name="nationality_upper">NATIONALITY</string>
+    <string name="search_country_hint">Search country...</string>
+    <string name="visa_status_upper">VISA STATUS</string>
+    <string name="visa_no_visa">No Visa</string>
+    <string name="visa_applied">Applied</string>
+    <string name="visa_granted">Granted</string>
+
+    <!-- Dashboard -->
+    <string name="welcome_back">Welcome back,</string>
+    <string name="user_name">Alex Rivera</string>
+    <string name="visa_readiness">Visa Readiness</string>
+    <string name="percent_65">65% Complete</string>
+    <string name="percent_65_val">65%</string>
+    <string name="next_step_label">Next Step:</string>
+    <string name="next_step_action">Submit Bank Statement for verification</string>
+    <string name="btn_upload_now">UPLOAD NOW</string>
+    <string name="task_checklist">Task Checklist</string>
+    <string name="see_all_en">See all</string>
+    <string name="task_id_verif">ID Verification</string>
+    <string name="task_id_sub">Approved 2 days ago</string>
+    <string name="task_health">Health Insurance</string>
+    <string name="task_health_sub">Waiting for provider upload</string>
+    <string name="task_enrollment">University Enrollment</string>
+    <string name="task_enrollment_sub">Verified</string>
+    <string name="quick_access">Quick Access</string>
+    <string name="qa_housing">Housing</string>
+    <string name="qa_housing_sub">12 Saved Items</string>
+    <string name="qa_apps">Jobs</string>
+    <string name="qa_apps_sub">4 Active</string>
+    <string name="qa_visa_docs">Visa Docs</string>
+    <string name="qa_visa_docs_sub">5 PDF Generated</string>
+    <string name="qa_messages">Messages</string>
+    <string name="qa_messages_sub">2 Unread</string>
+
+    <!-- Housing Search -->
+    <string name="housing_in_paris">Housing in Paris</string>
+    <string name="units_found">124 available units found</string>
+    <string name="visa_friendly">Visa-friendly</string>
+    <string name="filter_price">Price</string>
+    <string name="filter_city">City</string>
+    <string name="visa_ready">VISA-READY</string>
+    <string name="external_ad">External Ad</string>
+    <string name="gen_proof">Générer preuve logement</string>
+    <string name="show_map">Show Map</string>
+    <string name="card1_title">Bright Studio Near Bastille</string>
+    <string name="card1_location">11th Arrondissement, Paris</string>
+    <string name="card1_details">24m²   •   Furnished</string>
+    <string name="card1_price">850€/mo</string>
+    <string name="card2_title">Chambre lumineuse en coliving</string>
+    <string name="card2_location">Quartier Latin, Paris 5ème</string>
+    <string name="card2_details">18m²   •   3 flatmates • Fiber Optic</string>
+    <string name="card2_price">710€/mo</string>
+    <string name="view_details">Voir le détail</string>
+</resources>

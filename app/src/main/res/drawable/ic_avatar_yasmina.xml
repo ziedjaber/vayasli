@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="88dp"
+    android:height="88dp"
+    android:viewportWidth="88"
+    android:viewportHeight="88">
+    <!-- Warm coral circle backdrop -->
+    <path
+        android:fillColor="#E98A74"
+        android:pathData="M44,4A40,40 0,1 0,44 84A40,40 0,1 0,44 4Z" />
+    <!-- Soft outer ring -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3"
+        android:pathData="M44,4A40,40 0,1 0,44 84A40,40 0,1 0,44 4Z" />
+    <!-- Shoulders -->
+    <path
+        android:fillColor="#E2ECE9"
+        android:pathData="M20,76C24,60 64,60 68,76A40,40 0,0 1,20 76Z" />
+    <!-- Neck & Face -->
+    <path
+        android:fillColor="#F7D0B6"
+        android:pathData="M39,50h10v14H39z" />
+    <path
+        android:fillColor="#FAD8C0"
+        android:pathData="M44,24A14,16 0,1 0,44 56A14,16 0,1 0,44 24Z" />
+    <!-- Dark hair -->
+    <path
+        android:fillColor="#1E2433"
+        android:pathData="M30,38C30,22 58,22 58,38C58,30 50,27 42,30C35,32 32,36 30,38Z" />
+</vector>

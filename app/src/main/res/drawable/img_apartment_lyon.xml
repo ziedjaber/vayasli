@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="120dp"
+    android:viewportWidth="200"
+    android:viewportHeight="120">
+
+    <!-- Room Wall Background -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M0,0h200v120H0z" />
+
+    <!-- Big Window Overlooking River/City -->
+    <path
+        android:fillColor="#111827"
+        android:pathData="M20,10h110v80H20z" />
+    <path
+        android:fillColor="#0F766E"
+        android:pathData="M20,50h110v40H20z" />
+    <path
+        android:fillColor="#14B8A6"
+        android:pathData="M20,70h110v20H20z" />
+
+    <!-- Window Frames -->
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M73,10h4v80h-4zM20,48h110v4H20z" />
+
+    <!-- Wooden Parquet Floor -->
+    <path
+        android:fillColor="#334155"
+        android:pathData="M0,85h200v35H0z" />
+
+    <!-- Desk & Laptop -->
+    <path
+        android:fillColor="#475569"
+        android:pathData="M120,70h70v5h-70z" />
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M130,75h5v25h-5zM175,75h5v25h-5z" />
+    <path
+        android:fillColor="#10B981"
+        android:pathData="M145,62h20v8h-20z" />
+
+    <!-- Plant -->
+    <path
+        android:fillColor="#059669"
+        android:pathData="M10,70c0,-10 10,-15 10,-15s10,5 10,15z" />
+    <path
+        android:fillColor="#78350F"
+        android:pathData="M15,80h10l-2,10h-6z" />
+</vector>

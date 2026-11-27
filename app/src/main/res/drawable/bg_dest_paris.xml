@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="16dp" />
+            <gradient
+                android:angle="270"
+                android:startColor="#1E3A8A"
+                android:centerColor="#1D4ED8"
+                android:endColor="#0F172A" />
+        </shape>
+    </item>
+    <item
+        android:top="16dp"
+        android:bottom="44dp"
+        android:left="20dp"
+        android:right="20dp">
+        <vector
+            android:width="120dp"
+            android:height="140dp"
+            android:viewportWidth="120"
+            android:viewportHeight="140">
+            <!-- Soft Moon / Glow -->
+            <path
+                android:fillColor="#22FFFFFF"
+                android:pathData="M90,26m-14,0a14,14 0,1 1,28 0a14,14 0,1 1,-28 0" />
+            <!-- Eiffel Tower Silhouette -->
+            <path
+                android:fillColor="#40FFFFFF"
+                android:pathData="M58,14 L62,14 L63,28 L66,62 L73,96 L85,130 L74,130 L68,112 C64,104 56,104 52,112 L46,130 L35,130 L47,96 L54,62 L57,28 Z" />
+            <path
+                android:fillColor="#66FFFFFF"
+                android:pathData="M48,64 H72 V69 H48 Z M41,96 H79 V102 H41 Z M59,6 H61 V14 H59 Z" />
+            <!-- Haussmann Rooftops -->
+            <path
+                android:fillColor="#330F172A"
+                android:pathData="M0,118 L24,118 L28,112 L42,112 L42,136 L0,136 Z M78,114 L94,114 L98,108 L120,108 L120,136 L78,136 Z" />
+        </vector>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="16dp" />
+            <gradient
+                android:angle="270"
+                android:startColor="#000F172A"
+                android:centerColor="#330F172A"
+                android:endColor="#D90F172A" />
+        </shape>
+    </item>
+</layer-list>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="160dp"
+    android:viewportWidth="360"
+    android:viewportHeight="160">
+    <!-- Dark Navy Map Background -->
+    <path
+        android:fillColor="#102338"
+        android:pathData="M0,0h360v160H0z" />
+    <!-- Radial Paris Street Rings -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#2A4663"
+        android:strokeWidth="1.2"
+        android:pathData="M180,80m-30,0a30,30 0,1 0,60 0a30,30 0,1 0,-60 0M180,80m-60,0a60,60 0,1 0,120 0a60,60 0,1 0,-120 0M180,80m-95,0a95,95 0,1 0,190 0a95,95 0,1 0,-190 0M180,80m-135,0a135,135 0,1 0,270 0a135,135 0,1 0,-270 0" />
+    <!-- Boulevards -->
+    <path
+        android:strokeColor="#35587A"
+        android:strokeWidth="1.5"
+        android:pathData="M0,80L360,80M180,0L180,160M30,0L330,160M330,0L30,160M95,0L265,160M265,0L95,160" />
+    <!-- Center Blue Pin Outer Circle -->
+    <path
+        android:fillColor="#2855D9"
+        android:pathData="M180,58a22,22 0,1 0,0 44a22,22 0,1 0,0 -44z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M180,63a17,17 0,1 0,0 34a17,17 0,1 0,0 -34z" />
+    <path
+        android:fillColor="#2855D9"
+        android:pathData="M180,71c-3.87,0 -7,3.13 -7,7 0,5.25 7,12 7,12s7,-6.75 7,-12c0,-3.87 -3.13,-7 -7,-7zM180,80.5c-1.38,0 -2.5,-1.12 -2.5,-2.5s1.12,-2.5 2.5,-2.5 2.5,1.12 2.5,2.5 -1.12,2.5 -2.5,2.5z" />
+</vector>

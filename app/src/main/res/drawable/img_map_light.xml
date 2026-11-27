@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="150dp"
+    android:viewportWidth="360"
+    android:viewportHeight="150">
+    <!-- Warm map paper background -->
+    <path
+        android:fillColor="#F4EBD9"
+        android:pathData="M0,0h360v150H0z" />
+    <!-- Green parks -->
+    <path
+        android:fillColor="#CDE5C3"
+        android:pathData="M230,85h130v65H230zM0,95h105v55H0zM35,10h75v40H35z" />
+    <!-- River Seine -->
+    <path
+        android:fillColor="#B8D8F8"
+        android:pathData="M0,58C90,42 180,78 360,48L360,68C180,98 90,62 0,78Z" />
+    <!-- Major Roads -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="5"
+        android:pathData="M0,30L360,120M60,0L150,150M210,0L130,150M280,0L330,150M0,110L360,80" />
+    <!-- Location Pin Shadow & Pin -->
+    <path
+        android:fillColor="#163A4A"
+        android:pathData="M180,22c-22,0 -40,18 -40,40 0,28 40,68 40,68s40,-40 40,-68c0,-22 -18,-40 -40,-40z" />
+    <path
+        android:fillColor="#2855D9"
+        android:pathData="M180,48a14,14 0,1 0,0 28a14,14 0,1 0,0 -28z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M180,55l-7,6h2v6h10v-6h2z" />
+</vector>
