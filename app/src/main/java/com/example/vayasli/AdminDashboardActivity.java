@@ -321,7 +321,7 @@ public class AdminDashboardActivity extends AppCompatActivity {
         form.setPadding(pad, dp(12), pad, dp(4));
 
         EditText etName = new EditText(this);
-        etName.setHint("Nom complet");
+        etName.setHint("Nom complete");
         etName.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS);
         if (isEdit) etName.setText(existing.fullName);
         form.addView(etName);
