@@ -199,34 +199,73 @@
             android:paddingTop="12dp"
             android:paddingBottom="24dp">
 
-            <!-- Optional Map Mode Preview Banner -->
+            <!-- Carte Interactive (Design Vayasli + Marqueurs Prix) -->
             <LinearLayout
                 android:id="@+id/box_housing_map_preview"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
+                android:layout_marginBottom="18dp"
                 android:background="@drawable/bg_card_white"
+                android:elevation="3dp"
                 android:orientation="vertical"
                 android:padding="12dp"
                 android:visibility="gone">
 
-                <ImageView
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="150dp"
-                    android:background="@drawable/bg_card_white"
-                    android:clipToOutline="true"
-                    android:contentDescription="Carte des logements"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/img_map_light" />
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tv_map_summary"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:drawablePadding="6dp"
+                        android:gravity="center_vertical"
+                        android:text="Carte interactive • Logements Visa-Ready"
+                        android:textColor="@color/text_slate_900"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        app:drawableStartCompat="@drawable/ic_map"
+                        app:drawableTint="@color/primary" />
+
+                    <TextView
+                        android:id="@+id/btn_close_map"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_pill_inactive"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="4dp"
+                        android:text="Fermer"
+                        android:textColor="@color/text_slate_600"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="330dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="0dp">
+
+                    <WebView
+                        android:id="@+id/wv_housing_map"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent" />
+                </androidx.cardview.widget.CardView>
 
                 <TextView
-                    android:id="@+id/tv_map_summary"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:text="Vue Carte interactive • Tous les logements affichés sont certifiés Visa-Ready"
-                    android:textColor="@color/text_slate_600"
-                    android:textSize="12sp" />
+                    android:text="Astuce : appuyez sur un badge de prix sur la carte pour voir les détails ou ouvrir l'itinéraire Google Maps."
+                    android:textColor="@color/text_slate_500"
+                    android:textSize="11sp" />
             </LinearLayout>
 
             <!-- Dynamic SQLite Housing Cards Container -->
@@ -238,143 +277,6 @@
         </LinearLayout>
     </ScrollView>
 
-    <!-- Bottom Navigation Bar (Home, Housing, Center Jobs, Visas, Profile) -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@drawable/bg_bottom_nav"
-        android:elevation="8dp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingHorizontal="12dp"
-        android:paddingVertical="8dp">
-
-        <LinearLayout
-            android:id="@+id/housing_tab_home"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:paddingVertical="4dp">
-
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:contentDescription="@string/nav_home_en"
-                android:src="@drawable/ic_home"
-                app:tint="@color/text_slate_400" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
-                android:text="@string/nav_home_en"
-                android:textColor="@color/text_slate_400"
-                android:textSize="11sp" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/housing_tab_housing"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:paddingVertical="4dp">
-
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:contentDescription="@string/nav_housing_en"
-                android:src="@drawable/ic_apartment"
-                app:tint="@color/primary" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
-                android:text="@string/nav_housing_en"
-                android:textColor="@color/primary"
-                android:textSize="11sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <FrameLayout
-            android:id="@+id/housing_tab_jobs_center"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:layout_marginHorizontal="6dp"
-            android:background="@drawable/bg_fab_primary"
-            android:clickable="true"
-            android:elevation="4dp"
-            android:focusable="true">
-
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:layout_gravity="center"
-                android:contentDescription="@string/nav_jobs"
-                android:src="@drawable/ic_work"
-                app:tint="@color/white" />
-        </FrameLayout>
-
-        <LinearLayout
-            android:id="@+id/housing_tab_visas"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:paddingVertical="4dp">
-
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:contentDescription="@string/nav_visas"
-                android:src="@drawable/ic_description"
-                app:tint="@color/text_slate_400" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
-                android:text="@string/nav_visas"
-                android:textColor="@color/text_slate_400"
-                android:textSize="11sp" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/housing_tab_profile"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:paddingVertical="4dp">
-
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:contentDescription="@string/nav_profile_en"
-                android:src="@drawable/ic_person"
-                app:tint="@color/text_slate_400" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
-                android:text="@string/nav_profile_en"
-                android:textColor="@color/text_slate_400"
-                android:textSize="11sp" />
-        </LinearLayout>
-    </LinearLayout>
+    <!-- Barre de navigation inférieure unifiée Candidat -->
+    <include layout="@layout/view_candidate_bottom_nav" />
 </LinearLayout>

@@ -1,13 +1,14 @@
 package com.example.vayasli;
 
 import android.content.Intent;
-import android.content.SharedPreferences;
+import android.net.Uri;
 import android.os.Bundle;
 import android.text.InputType;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.Spinner;
@@ -15,33 +16,39 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.app.AppCompatDelegate;
-import androidx.appcompat.widget.SwitchCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-/**
- * Role-aware Profile & Settings Screen connected to SQLite:
- * - Displays Avatar, Full Name, dynamic Route Badge ([Nationality] -> [Target City]), and Visa Status.
- * - Supports GET / PATCH MobilityProfile (for CANDIDAT) and personal account info/password update.
- * - Favorites, Documents, App Settings (Dark Mode, FR/AR/EN Language, Notifications), Assistance (Help, Privacy),
- *   Premium CTA (14,99€ / mois), Logout, and Candidate self-delete.
- */
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+
 public class ProfileActivity extends AppCompatActivity {
 
-    private static final String PREFS_SETTINGS = "vayasli_app_settings";
-    private static final String KEY_LANG = "app_lang_idx";
-    private static final String KEY_DARK = "app_dark_mode";
-
-    private TextView langFr, langAr, langEn;
+    private ImageView ivAvatar;
     private TextView tvName, tvEmail, tvStatus, tvRoleBadge, tvMobilitySummary;
     private AuthManager authManager;
-    private AuthManager.User currentUser;
-    private SharedPreferences settingsPrefs;
+    private User currentUser;
+
+    private final ActivityResultLauncher<String[]> avatarPickerLauncher =
+            registerForActivityResult(new ActivityResultContracts.OpenDocument(), uri -> {
+                if (uri != null && currentUser != null) {
+                    String savedPath = saveAvatarFromUri(uri, currentUser.id);
+                    if (savedPath != null && authManager.updateOwnAvatar(savedPath)) {
+                        currentUser = authManager.getCurrentUser();
+                        ProfileAvatarHelper.loadAvatar(ivAvatar, currentUser);
+                        Toast.makeText(this, "Photo de profil mise à jour !", Toast.LENGTH_SHORT).show();
+                    } else {
+                        Toast.makeText(this, "Impossible de modifier l'image de profil.", Toast.LENGTH_SHORT).show();
+                    }
+                }
+            });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -51,7 +58,6 @@ public class ProfileActivity extends AppCompatActivity {
         if (currentUser == null) {
             return;
         }
-        settingsPrefs = getSharedPreferences(PREFS_SETTINGS, MODE_PRIVATE);
 
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_profile);
@@ -62,11 +68,17 @@ public class ProfileActivity extends AppCompatActivity {
             return insets;
         });
 
+        ivAvatar = findViewById(R.id.iv_profile_avatar);
         tvName = findViewById(R.id.tv_profile_name);
         tvEmail = findViewById(R.id.tv_profile_email);
         tvStatus = findViewById(R.id.tv_profile_status);
         tvRoleBadge = findViewById(R.id.tv_profile_role_badge);
         tvMobilitySummary = findViewById(R.id.tv_mobility_summary);
+
+        View.OnClickListener pickAvatar = v ->
+                avatarPickerLauncher.launch(new String[]{"image/jpeg", "image/png", "image/webp", "image/*"});
+        findViewById(R.id.btn_change_avatar).setOnClickListener(pickAvatar);
+        findViewById(R.id.tv_change_avatar_label).setOnClickListener(pickAvatar);
 
         bindUserHeader();
 
@@ -76,7 +88,7 @@ public class ProfileActivity extends AppCompatActivity {
         View dividerEditMobility = findViewById(R.id.divider_edit_mobility);
         View btnDeleteOwn = findViewById(R.id.btn_delete_own_account);
 
-        if (currentUser.role == AuthManager.Role.ADMIN) {
+        if (currentUser.role == User.Role.ADMIN) {
             rowAdminPanel.setVisibility(View.VISIBLE);
             rowAdminPanel.setOnClickListener(v ->
                     startActivity(new Intent(this, AdminDashboardActivity.class)));
@@ -94,32 +106,11 @@ public class ProfileActivity extends AppCompatActivity {
 
         findViewById(R.id.row_edit_profile).setOnClickListener(v -> showEditOwnProfileDialog());
 
-        langFr = findViewById(R.id.lang_fr);
-        langAr = findViewById(R.id.lang_ar);
-        langEn = findViewById(R.id.lang_en);
-
-        int savedLang = settingsPrefs.getInt(KEY_LANG, 0);
-        selectLang(savedLang, false);
-        langFr.setOnClickListener(v -> selectLang(0, true));
-        langAr.setOnClickListener(v -> selectLang(1, true));
-        langEn.setOnClickListener(v -> selectLang(2, true));
-
-        SwitchCompat switchDark = findViewById(R.id.switch_dark_mode);
-        boolean isDark = settingsPrefs.getBoolean(KEY_DARK,
-                AppCompatDelegate.getDefaultNightMode() == AppCompatDelegate.MODE_NIGHT_YES);
-        switchDark.setChecked(isDark);
-        switchDark.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            settingsPrefs.edit().putBoolean(KEY_DARK, isChecked).apply();
-            Toast.makeText(this, isChecked ? "Mode Sombre activé" : "Mode Clair activé", Toast.LENGTH_SHORT).show();
-        });
-
         findViewById(R.id.btn_back).setOnClickListener(v -> finish());
         findViewById(R.id.row_my_favorites).setOnClickListener(v ->
                 startActivity(new Intent(this, HousingActivity.class)));
         findViewById(R.id.row_my_documents).setOnClickListener(v ->
                 startActivity(new Intent(this, VisaDocumentsActivity.class)));
-        findViewById(R.id.row_notifications).setOnClickListener(v ->
-                startActivity(new Intent(this, MessagesActivity.class)));
         findViewById(R.id.row_help_center).setOnClickListener(v ->
                 new AlertDialog.Builder(this)
                         .setTitle("Centre d'aide Vayasli")
@@ -137,23 +128,15 @@ public class ProfileActivity extends AppCompatActivity {
 
         findViewById(R.id.btn_logout).setOnClickListener(v -> authManager.logout(this));
 
-        findViewById(R.id.nav_home).setOnClickListener(v -> {
-            if (currentUser.role == AuthManager.Role.ADMIN) {
-                startActivity(new Intent(this, AdminDashboardActivity.class));
-            } else {
-                startActivity(new Intent(this, DashboardActivity.class));
-            }
-        });
-        findViewById(R.id.nav_housing).setOnClickListener(v ->
-                startActivity(new Intent(this, HousingActivity.class)));
-        findViewById(R.id.nav_jobs).setOnClickListener(v ->
-                startActivity(new Intent(this, JobsActivity.class)));
+        // Barres de navigation unifiées (chacune s'affiche uniquement pour son rôle)
+        CandidateNavHelper.setup(this, CandidateNavHelper.TAB_PROFILE);
+        AdminNavHelper.setup(this, AdminNavHelper.TAB_OVERVIEW);
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        AuthManager.User fresh = authManager.getCurrentUser();
+        User fresh = authManager.getCurrentUser();
         if (fresh != null) {
             currentUser = fresh;
             bindUserHeader();
@@ -161,19 +144,20 @@ public class ProfileActivity extends AppCompatActivity {
     }
 
     private void bindUserHeader() {
+        ProfileAvatarHelper.loadAvatar(ivAvatar, currentUser);
         tvName.setText(currentUser.fullName);
         tvRoleBadge.setText("RÔLE : " + currentUser.role.name());
 
-        if (currentUser.role == AuthManager.Role.ADMIN) {
+        if (currentUser.role == User.Role.ADMIN) {
             tvEmail.setText(currentUser.email + "  •  Administration");
             tvStatus.setText("Statut : Administrateur Vayasli");
             return;
         }
 
-        AuthManager.MobilityProfile profile = authManager.getCurrentMobilityProfile();
+        MobilityProfile profile = authManager.mobility().getCurrentMobilityProfile();
         if (profile != null) {
             tvEmail.setText(profile.nationality + "  →  " + profile.targetCity + " (" + profile.destinationCountry + ")");
-            boolean ready = profile.visaStatus == AuthManager.VisaStatus.GRANTED || profile.visaReadinessScore >= 60;
+            boolean ready = profile.visaStatus == MobilityProfile.VisaStatus.GRANTED || profile.visaReadinessScore >= 60;
             String baseStatus = ready ? "Statut : Prêt pour le visa" : "Statut : En préparation";
             tvStatus.setText(currentUser.isPremium
                     ? baseStatus + " • Premium ★ (" + profile.visaReadinessScore + "%)"
@@ -188,14 +172,14 @@ public class ProfileActivity extends AppCompatActivity {
     }
 
     private void showEditMobilityProfileDialog() {
-        AuthManager.MobilityProfile existing = authManager.getCurrentMobilityProfile();
+        MobilityProfile existing = authManager.mobility().getCurrentMobilityProfile();
         String initCountry = existing != null ? existing.destinationCountry : "France";
         String initEdu = existing != null ? existing.educationLevel : "Master's Degree";
         String initCity = existing != null ? existing.targetCity : "Paris";
         int initBudget = existing != null ? existing.monthlyBudget : 1200;
         String initDate = existing != null ? existing.arrivalDate : "September 1, 2026";
         String initNat = existing != null ? existing.nationality : "Maroc";
-        AuthManager.VisaStatus initVisa = existing != null ? existing.visaStatus : AuthManager.VisaStatus.NO_VISA;
+        MobilityProfile.VisaStatus initVisa = existing != null ? existing.visaStatus : MobilityProfile.VisaStatus.NO_VISA;
 
         ScrollView scroll = new ScrollView(this);
         LinearLayout form = new LinearLayout(this);
@@ -222,7 +206,7 @@ public class ProfileActivity extends AppCompatActivity {
 
         Runnable refreshCities = () -> {
             String c = countries[spCountry.getSelectedItemPosition()];
-            String[] cities = AuthManager.getCitiesForCountry(c);
+            String[] cities = MobilityRepository.getCitiesForCountry(c);
             spCity.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, cities));
             for (int i = 0; i < cities.length; i++) {
                 if (cities[i].equalsIgnoreCase(initCity)) spCity.setSelection(i);
@@ -233,7 +217,7 @@ public class ProfileActivity extends AppCompatActivity {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int pos, long id) {
                 String c = countries[pos];
-                String[] cities = AuthManager.getCitiesForCountry(c);
+                String[] cities = MobilityRepository.getCitiesForCountry(c);
                 spCity.setAdapter(new ArrayAdapter<>(ProfileActivity.this, android.R.layout.simple_spinner_dropdown_item, cities));
             }
             @Override
@@ -259,7 +243,7 @@ public class ProfileActivity extends AppCompatActivity {
         form.addView(makeLabel("Date d'arrivée"));
         form.addView(etArrival);
 
-        String[] nationalities = AuthManager.getAllNationalities();
+        String[] nationalities = MobilityRepository.getAllNationalities();
         Spinner spNat = new Spinner(this);
         spNat.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, nationalities));
         for (int i = 0; i < nationalities.length; i++) {
@@ -290,9 +274,9 @@ public class ProfileActivity extends AppCompatActivity {
                     String selectedCity = spCity.getSelectedItem() != null ? spCity.getSelectedItem().toString() : "Paris";
                     String selectedEdu = educations[spEdu.getSelectedItemPosition()];
                     String selectedNat = nationalities[spNat.getSelectedItemPosition()];
-                    AuthManager.VisaStatus vs = AuthManager.VisaStatus.valueOf(visaLabels[spVisa.getSelectedItemPosition()]);
+                    MobilityProfile.VisaStatus vs = MobilityProfile.VisaStatus.valueOf(visaLabels[spVisa.getSelectedItemPosition()]);
 
-                    AuthManager.AuthResult res = authManager.updateCurrentMobilityProfile(
+                    AuthResult res = authManager.mobility().updateCurrentMobilityProfile(
                             selectedCountry, selectedEdu, selectedCity, budget,
                             etArrival.getText().toString().trim(),
                             selectedNat,
@@ -353,7 +337,7 @@ public class ProfileActivity extends AppCompatActivity {
                 .create();
 
         dialog.setOnShowListener(d -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
-            AuthManager.AuthResult res = authManager.updateOwnProfile(
+            AuthResult res = authManager.updateOwnProfile(
                     etName.getText().toString(),
                     etEmail.getText().toString(),
                     etNewPassword.getText().toString()
@@ -376,7 +360,7 @@ public class ProfileActivity extends AppCompatActivity {
                 .setTitle("Supprimer mon compte ?")
                 .setMessage("Votre compte candidat (" + currentUser.email + ") et votre profil de mobilité seront définitivement supprimés de SQLite. Continuer ?")
                 .setPositiveButton("Supprimer", (d, w) -> {
-                    AuthManager.AuthResult res = authManager.deleteOwnAccount();
+                    AuthResult res = authManager.deleteOwnAccount();
                     if (!res.success) {
                         Toast.makeText(this, res.errorMessage, Toast.LENGTH_LONG).show();
                         return;
@@ -391,24 +375,26 @@ public class ProfileActivity extends AppCompatActivity {
                 .show();
     }
 
-    private void selectLang(int index, boolean notify) {
-        TextView[] langs = {langFr, langAr, langEn};
-        String[] labels = {"Français (FR)", "العربية (AR)", "English (EN)"};
-        int primary = ContextCompat.getColor(this, R.color.primary);
-        int muted = ContextCompat.getColor(this, R.color.text_slate_600);
-
-        for (int i = 0; i < langs.length; i++) {
-            if (i == index) {
-                langs[i].setBackground(ContextCompat.getDrawable(this, R.drawable.bg_card_white));
-                langs[i].setTextColor(primary);
-            } else {
-                langs[i].setBackground(null);
-                langs[i].setTextColor(muted);
+    private String saveAvatarFromUri(Uri uri, String userId) {
+        try {
+            File dir = new File(getFilesDir(), "avatars");
+            if (!dir.exists()) {
+                //noinspection ResultOfMethodCallIgnored
+                dir.mkdirs();
             }
-        }
-        settingsPrefs.edit().putInt(KEY_LANG, index).apply();
-        if (notify) {
-            Toast.makeText(this, "Langue sélectionnée : " + labels[index], Toast.LENGTH_SHORT).show();
+            File dest = new File(dir, "avatar_" + userId + "_" + System.currentTimeMillis() + ".jpg");
+            try (InputStream in = getContentResolver().openInputStream(uri);
+                 FileOutputStream out = new FileOutputStream(dest)) {
+                if (in == null) return null;
+                byte[] buf = new byte[8192];
+                int len;
+                while ((len = in.read(buf)) > 0) {
+                    out.write(buf, 0, len);
+                }
+            }
+            return dest.getAbsolutePath();
+        } catch (Exception e) {
+            return null;
         }
     }
 }

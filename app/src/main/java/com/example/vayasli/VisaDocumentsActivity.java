@@ -23,13 +23,13 @@ public class VisaDocumentsActivity extends AppCompatActivity {
     private TextView tvReadinessSub, tvReadinessRing, tvStepFinancial, tvDoc1Date, tvDoc2Date;
     private ProgressBar pbReadiness;
     private ImageView icStepFinancial;
-    private AuthManager.VisaDocument docAttestation, docMotivation;
+    private VisaDocument docAttestation, docMotivation;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         authManager = AuthManager.getInstance(this);
-        if (authManager.requireAuthenticated(this) == null) {
+        if (authManager.requireCandidate(this) == null) {
             return;
         }
 
@@ -53,38 +53,34 @@ public class VisaDocumentsActivity extends AppCompatActivity {
         refreshDocuments();
 
         findViewById(R.id.btn_back).setOnClickListener(v -> finish());
-        findViewById(R.id.btn_avatar).setOnClickListener(v ->
+        ImageView btnAv = findViewById(R.id.btn_avatar);
+        ProfileAvatarHelper.loadAvatar(btnAv, authManager.getCurrentUser());
+        btnAv.setOnClickListener(v ->
                 startActivity(new Intent(this, ProfileActivity.class)));
 
         findViewById(R.id.btn_regenerate_all_docs).setOnClickListener(v -> {
-            docAttestation = authManager.generateOfficialDocument(AuthManager.DocumentType.ATTESTATION_LOGEMENT);
-            docMotivation = authManager.generateOfficialDocument(AuthManager.DocumentType.LETTRE_MOTIVATION);
+            docAttestation = authManager.documents().generateOfficialDocument(VisaDocument.Type.ATTESTATION_LOGEMENT);
+            docMotivation = authManager.documents().generateOfficialDocument(VisaDocument.Type.LETTRE_MOTIVATION);
             refreshDocuments();
             Toast.makeText(this, "Documents officiels régénérés avec votre profil !", Toast.LENGTH_SHORT).show();
         });
 
         findViewById(R.id.btn_open_doc_1).setOnClickListener(v -> {
             if (docAttestation == null) {
-                docAttestation = authManager.generateOfficialDocument(AuthManager.DocumentType.ATTESTATION_LOGEMENT);
+                docAttestation = authManager.documents().generateOfficialDocument(VisaDocument.Type.ATTESTATION_LOGEMENT);
             }
             openPreview(docAttestation);
         });
 
         findViewById(R.id.btn_open_doc_2).setOnClickListener(v -> {
             if (docMotivation == null) {
-                docMotivation = authManager.generateOfficialDocument(AuthManager.DocumentType.LETTRE_MOTIVATION);
+                docMotivation = authManager.documents().generateOfficialDocument(VisaDocument.Type.LETTRE_MOTIVATION);
             }
             openPreview(docMotivation);
         });
 
-        findViewById(R.id.nav_explore).setOnClickListener(v ->
-                startActivity(new Intent(this, HousingActivity.class)));
-        findViewById(R.id.nav_chat).setOnClickListener(v ->
-                startActivity(new Intent(this, MessagesActivity.class)));
-        findViewById(R.id.nav_jobs).setOnClickListener(v ->
-                startActivity(new Intent(this, JobsActivity.class)));
-        findViewById(R.id.nav_profile).setOnClickListener(v ->
-                startActivity(new Intent(this, ProfileActivity.class)));
+        // Barre de navigation unifiée Candidat
+        CandidateNavHelper.setup(this, CandidateNavHelper.TAB_HOME);
     }
 
     @Override
@@ -96,21 +92,21 @@ public class VisaDocumentsActivity extends AppCompatActivity {
     }
 
     private void refreshDocuments() {
-        List<AuthManager.VisaDocument> docs = authManager.getCandidateDocuments();
-        AuthManager.MobilityProfile profile = authManager.getCurrentMobilityProfile();
+        List<VisaDocument> docs = authManager.documents().getCandidateDocuments();
+        MobilityProfile profile = authManager.mobility().getCurrentMobilityProfile();
         int score = profile != null ? profile.visaReadinessScore : 20;
 
         pbReadiness.setProgress(score);
-        tvReadinessSub.setText(score + "% Completed");
+        tvReadinessSub.setText(score + "% complété");
         tvReadinessRing.setText(score + "%");
 
         boolean bankApproved = false;
-        for (AuthManager.VisaDocument d : docs) {
-            if (d.type == AuthManager.DocumentType.ATTESTATION_LOGEMENT) {
+        for (VisaDocument d : docs) {
+            if (d.type == VisaDocument.Type.ATTESTATION_LOGEMENT) {
                 docAttestation = d;
-            } else if (d.type == AuthManager.DocumentType.LETTRE_MOTIVATION) {
+            } else if (d.type == VisaDocument.Type.LETTRE_MOTIVATION) {
                 docMotivation = d;
-            } else if (d.type == AuthManager.DocumentType.BANK_STATEMENT && d.status == AuthManager.DocumentStatus.APPROVED) {
+            } else if (d.type == VisaDocument.Type.BANK_STATEMENT && d.status == VisaDocument.Status.APPROVED) {
                 bankApproved = true;
             }
         }
@@ -135,7 +131,7 @@ public class VisaDocumentsActivity extends AppCompatActivity {
         }
     }
 
-    private void openPreview(AuthManager.VisaDocument doc) {
+    private void openPreview(VisaDocument doc) {
         Intent intent = new Intent(this, DocumentPreviewActivity.class);
         if (doc != null) {
             intent.putExtra("docId", doc.id);

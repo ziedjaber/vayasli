@@ -35,7 +35,7 @@ import java.util.List;
 public class AdminDashboardActivity extends AppCompatActivity {
 
     private AuthManager authManager;
-    private AuthManager.User currentAdmin;
+    private User currentAdmin;
     private LinearLayout containerUsers;
     private EditText etSearch;
     private TextView tvKpiTotal, tvKpiCandidats, tvKpiAdmins, tvKpiBanned, tvListHeader;
@@ -78,7 +78,7 @@ public class AdminDashboardActivity extends AppCompatActivity {
         chipBanned = findViewById(R.id.chip_filter_banned);
 
         findViewById(R.id.btn_admin_profile).setOnClickListener(v ->
-                startActivity(new Intent(this, ProfileActivity.class)));
+                startActivity(new Intent(this, AdminProfileActivity.class)));
 
         findViewById(R.id.btn_admin_logout).setOnClickListener(v -> authManager.logout(this));
 
@@ -87,6 +87,11 @@ public class AdminDashboardActivity extends AppCompatActivity {
 
         findViewById(R.id.btn_admin_manage_housing).setOnClickListener(v ->
                 startActivity(new Intent(this, AdminHousingActivity.class)));
+
+        findViewById(R.id.btn_admin_manage_jobs).setOnClickListener(v ->
+                startActivity(new Intent(this, AdminJobsActivity.class)));
+
+        AdminNavHelper.setup(this, AdminNavHelper.TAB_OVERVIEW);
 
         findViewById(R.id.btn_admin_create_user).setOnClickListener(v -> showCreateOrEditUserDialog(null));
 
@@ -139,10 +144,10 @@ public class AdminDashboardActivity extends AppCompatActivity {
 
     private void refreshUsersList() {
         // 1. Update global KPIs from full SQLite table
-        List<AuthManager.User> allUsers = authManager.getAllUsers();
+        List<User> allUsers = authManager.getAllUsers();
         int candidats = 0, admins = 0, banned = 0;
-        for (AuthManager.User u : allUsers) {
-            if (u.role == AuthManager.Role.ADMIN) admins++;
+        for (User u : allUsers) {
+            if (u.role == User.Role.ADMIN) admins++;
             else candidats++;
             if (u.isBanned) banned++;
         }
@@ -151,15 +156,19 @@ public class AdminDashboardActivity extends AppCompatActivity {
         tvKpiAdmins.setText(String.valueOf(admins));
         tvKpiBanned.setText(String.valueOf(banned));
 
-        int pendingDocs = authManager.adminQueryUploadedDocuments("PENDING_REVIEW").size();
+        int[] stats = authManager.getAdminOverviewStats();
         TextView tvVerifyLabel = findViewById(R.id.tv_admin_verify_docs_label);
         if (tvVerifyLabel != null) {
-            tvVerifyLabel.setText("Vérification des Documents Visa (" + pendingDocs + " en attente)");
+            tvVerifyLabel.setText("Vérification des Documents Visa (" + stats[1] + " en attente)");
+        }
+        TextView tvJobsLabel = findViewById(R.id.tv_admin_manage_jobs_label);
+        if (tvJobsLabel != null) {
+            tvJobsLabel.setText("Gestion Offres de Travail (" + stats[3] + " offres • " + stats[4] + " candidatures)");
         }
 
         // 2. Query filtered SQLite rows
         String query = etSearch.getText().toString();
-        List<AuthManager.User> filtered = authManager.adminQueryUsers(query, activeFilter);
+        List<User> filtered = authManager.adminQueryUsers(query, activeFilter);
         tvListHeader.setText("UTILISATEURS AFFICHÉS (" + filtered.size() + ")");
 
         containerUsers.removeAllViews();
@@ -175,12 +184,12 @@ public class AdminDashboardActivity extends AppCompatActivity {
             return;
         }
 
-        for (AuthManager.User user : filtered) {
+        for (User user : filtered) {
             containerUsers.addView(buildUserCard(user));
         }
     }
 
-    private LinearLayout buildUserCard(AuthManager.User user) {
+    private LinearLayout buildUserCard(User user) {
         boolean isSelf = currentAdmin != null && currentAdmin.id.equals(user.id);
 
         LinearLayout card = new LinearLayout(this);
@@ -214,7 +223,7 @@ public class AdminDashboardActivity extends AppCompatActivity {
         tvRole.setTextSize(10f);
         tvRole.setTypeface(null, Typeface.BOLD);
         tvRole.setPadding(dp(10), dp(4), dp(10), dp(4));
-        if (user.role == AuthManager.Role.ADMIN) {
+        if (user.role == User.Role.ADMIN) {
             tvRole.setBackgroundResource(R.drawable.bg_pill_badge);
             tvRole.setTextColor(Color.parseColor("#1D4ED8"));
         } else {
@@ -244,7 +253,7 @@ public class AdminDashboardActivity extends AppCompatActivity {
 
         // Row 2: Email + Metadata
         TextView tvMeta = new TextView(this);
-        String statusInfo = user.role == AuthManager.Role.ADMIN
+        String statusInfo = user.role == User.Role.ADMIN
                 ? "Accès Administration complet"
                 : (user.onboardingCompleted ? "Onboarding terminé" : "Onboarding en attente")
                   + (user.isPremium ? " • Premium ★" : "");
@@ -303,7 +312,7 @@ public class AdminDashboardActivity extends AppCompatActivity {
     /**
      * Dialog for Admin CREATE (existing == null) and Admin UPDATE (existing != null) in SQLite.
      */
-    private void showCreateOrEditUserDialog(AuthManager.User existing) {
+    private void showCreateOrEditUserDialog(User existing) {
         boolean isEdit = existing != null;
 
         LinearLayout form = new LinearLayout(this);
@@ -345,7 +354,7 @@ public class AdminDashboardActivity extends AppCompatActivity {
         rbAdmin.setId(1002);
         rgRole.addView(rbCandidat);
         rgRole.addView(rbAdmin);
-        rgRole.check(isEdit && existing.role == AuthManager.Role.ADMIN ? 1002 : 1001);
+        rgRole.check(isEdit && existing.role == User.Role.ADMIN ? 1002 : 1001);
         form.addView(rgRole);
 
         CheckBox cbOnboarding = new CheckBox(this);
@@ -366,11 +375,11 @@ public class AdminDashboardActivity extends AppCompatActivity {
                 .create();
 
         dialog.setOnShowListener(d -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
-            AuthManager.Role chosenRole = rgRole.getCheckedRadioButtonId() == 1002
-                    ? AuthManager.Role.ADMIN
-                    : AuthManager.Role.CANDIDAT;
+            User.Role chosenRole = rgRole.getCheckedRadioButtonId() == 1002
+                    ? User.Role.ADMIN
+                    : User.Role.CANDIDAT;
 
-            AuthManager.AuthResult res;
+            AuthResult res;
             if (isEdit) {
                 res = authManager.adminUpdateUser(
                         existing.id,
@@ -405,7 +414,7 @@ public class AdminDashboardActivity extends AppCompatActivity {
         dialog.show();
     }
 
-    private void confirmToggleBan(AuthManager.User target) {
+    private void confirmToggleBan(User target) {
         boolean willBan = !target.isBanned;
         new AlertDialog.Builder(this)
                 .setTitle(willBan ? "Bannir ce compte ?" : "Réactiver ce compte ?")
@@ -413,7 +422,7 @@ public class AdminDashboardActivity extends AppCompatActivity {
                         ? "L'utilisateur " + target.fullName + " (" + target.email + ") ne pourra plus se connecter à l'application."
                         : "L'utilisateur " + target.fullName + " pourra de nouveau se connecter.")
                 .setPositiveButton(willBan ? "Bannir" : "Débannir", (d, w) -> {
-                    AuthManager.AuthResult res = authManager.adminSetUserBanned(target.id, willBan);
+                    AuthResult res = authManager.adminSetUserBanned(target.id, willBan);
                     if (!res.success) {
                         Toast.makeText(this, res.errorMessage, Toast.LENGTH_LONG).show();
                     } else {
@@ -425,12 +434,12 @@ public class AdminDashboardActivity extends AppCompatActivity {
                 .show();
     }
 
-    private void confirmDeleteUser(AuthManager.User target) {
+    private void confirmDeleteUser(User target) {
         new AlertDialog.Builder(this)
                 .setTitle("Supprimer définitivement ?")
                 .setMessage("Voulez-vous supprimer le compte de " + target.fullName + " (" + target.email + ") de la base SQLite ? Cette action est irréversible.")
                 .setPositiveButton("Supprimer", (d, w) -> {
-                    AuthManager.AuthResult res = authManager.adminDeleteUser(target.id);
+                    AuthResult res = authManager.adminDeleteUser(target.id);
                     if (!res.success) {
                         Toast.makeText(this, res.errorMessage, Toast.LENGTH_LONG).show();
                     } else {

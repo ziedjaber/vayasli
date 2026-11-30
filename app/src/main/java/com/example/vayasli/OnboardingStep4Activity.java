@@ -29,7 +29,7 @@ public class OnboardingStep4Activity extends AppCompatActivity {
 
     private TextView chipNoVisa, chipApplied, chipGranted;
     private EditText etNationality;
-    private AuthManager.VisaStatus selectedVisaStatus = AuthManager.VisaStatus.NO_VISA;
+    private MobilityProfile.VisaStatus selectedVisaStatus = MobilityProfile.VisaStatus.NO_VISA;
     private AuthManager authManager;
 
     private String selectedCountry = "France";
@@ -76,9 +76,9 @@ public class OnboardingStep4Activity extends AppCompatActivity {
         boxPicker.setOnClickListener(openPicker);
         etNationality.setOnClickListener(openPicker);
 
-        chipNoVisa.setOnClickListener(v -> selectVisaStatus(0, AuthManager.VisaStatus.NO_VISA));
-        chipApplied.setOnClickListener(v -> selectVisaStatus(1, AuthManager.VisaStatus.APPLIED));
-        chipGranted.setOnClickListener(v -> selectVisaStatus(2, AuthManager.VisaStatus.GRANTED));
+        chipNoVisa.setOnClickListener(v -> selectVisaStatus(0, MobilityProfile.VisaStatus.NO_VISA));
+        chipApplied.setOnClickListener(v -> selectVisaStatus(1, MobilityProfile.VisaStatus.APPLIED));
+        chipGranted.setOnClickListener(v -> selectVisaStatus(2, MobilityProfile.VisaStatus.GRANTED));
 
         findViewById(R.id.btn_back).setOnClickListener(v -> finish());
         findViewById(R.id.btn_help).setOnClickListener(v ->
@@ -97,7 +97,7 @@ public class OnboardingStep4Activity extends AppCompatActivity {
             }
 
             // Sauvegarde 1-to-1 MobilityProfile + onboardingCompleted = true + Checklist Visa dans SQLite
-            AuthManager.AuthResult res = authManager.saveOnboardingProfile(
+            AuthResult res = authManager.mobility().saveOnboardingProfile(
                     selectedCountry,
                     selectedEducation,
                     selectedCity,
@@ -130,7 +130,7 @@ public class OnboardingStep4Activity extends AppCompatActivity {
     }
 
     private void showNationalityPickerDialog() {
-        List<String> allNationalities = Arrays.asList(AuthManager.getAllNationalities());
+        List<String> allNationalities = Arrays.asList(MobilityRepository.getAllNationalities());
         List<String> filtered = new ArrayList<>(allNationalities);
 
         float density = getResources().getDisplayMetrics().density;
@@ -193,7 +193,7 @@ public class OnboardingStep4Activity extends AppCompatActivity {
         dialog.show();
     }
 
-    private void selectVisaStatus(int index, AuthManager.VisaStatus status) {
+    private void selectVisaStatus(int index, MobilityProfile.VisaStatus status) {
         selectedVisaStatus = status;
         TextView[] chips = {chipNoVisa, chipApplied, chipGranted};
         int primaryColor = ContextCompat.getColor(this, R.color.primary);

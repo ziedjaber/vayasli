@@ -170,4 +170,7 @@
                 android:orientation="vertical" />
         </LinearLayout>
     </ScrollView>
+
+    <!-- Barre de navigation inférieure unifiée Administrateur -->
+    <include layout="@layout/view_admin_bottom_nav" />
 </LinearLayout>

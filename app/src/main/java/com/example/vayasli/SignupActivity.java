@@ -157,7 +157,7 @@ public class SignupActivity extends AppCompatActivity {
 
         setLoading(true);
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
-            AuthManager.AuthResult result = authManager.signupCandidat(fullName, email, password, confirm, accepted);
+            AuthResult result = authManager.signupCandidat(fullName, email, password, confirm, accepted);
             setLoading(false);
 
             if (!result.success) {

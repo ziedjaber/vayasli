@@ -36,12 +36,6 @@ public class LoginActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         authManager = AuthManager.getInstance(this);
 
-        // Si déjà authentifié, redirection immédiate selon le rôle (ADMIN / CANDIDAT)
-        if (authManager.isLoggedIn()) {
-            authManager.redirectAfterAuth(this);
-            return;
-        }
-
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_login);
 
@@ -103,20 +97,6 @@ public class LoginActivity extends AppCompatActivity {
         // Soumission Connexion avec état de chargement (spinner)
         btnSubmit.setOnClickListener(v -> attemptLogin());
 
-        // Google OAuth -> attribue le rôle CANDIDAT par défaut
-        findViewById(R.id.btn_google_oauth).setOnClickListener(v -> {
-            setLoading(true);
-            new Handler(Looper.getMainLooper()).postDelayed(() -> {
-                AuthManager.AuthResult res = authManager.loginWithGoogleOAuth(
-                        "google.candidat@vayasli.com", "Candidat Google");
-                setLoading(false);
-                if (res.success) {
-                    Toast.makeText(this, "Connecté avec Google (Rôle: CANDIDAT)", Toast.LENGTH_SHORT).show();
-                    authManager.redirectAfterAuth(this);
-                }
-            }, 400);
-        });
-
         // Lien vers Signup
         findViewById(R.id.btn_go_signup).setOnClickListener(v ->
                 startActivity(new Intent(LoginActivity.this, SignupActivity.class)));
@@ -129,7 +109,7 @@ public class LoginActivity extends AppCompatActivity {
 
         setLoading(true);
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
-            AuthManager.AuthResult result = authManager.login(email, password);
+            AuthResult result = authManager.login(email, password);
             setLoading(false);
 
             if (!result.success) {

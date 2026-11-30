@@ -25,6 +25,9 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -35,16 +38,17 @@ public class DashboardActivity extends AppCompatActivity {
     private ProgressBar pbReadiness;
     private LinearLayout checklistContainer;
 
-    private AuthManager.DocumentType pendingUploadType = AuthManager.DocumentType.BANK_STATEMENT;
-    private AuthManager.VisaDocument nextActionDoc;
+    private VisaDocument.Type pendingUploadType = VisaDocument.Type.BANK_STATEMENT;
+    private VisaDocument nextActionDoc;
 
     private final ActivityResultLauncher<String[]> filePickerLauncher =
             registerForActivityResult(new ActivityResultContracts.OpenDocument(), uri -> {
                 if (uri != null && pendingUploadType != null) {
-                    String fileName = resolveFileName(uri);
-                    AuthManager.AuthResult res = authManager.uploadProofDocument(pendingUploadType, fileName);
+                    String displayName = resolveFileName(uri);
+                    String storedPath = copyUriToLocalUploads(uri, displayName);
+                    AuthResult res = authManager.documents().uploadProofDocument(pendingUploadType, storedPath);
                     if (res.success) {
-                        Toast.makeText(this, "Fichier envoyé pour vérification admin : " + fileName, Toast.LENGTH_LONG).show();
+                        Toast.makeText(this, "Fichier envoyé pour vérification admin : " + displayName, Toast.LENGTH_LONG).show();
                         refreshDashboardData();
                     } else {
                         Toast.makeText(this, res.errorMessage, Toast.LENGTH_LONG).show();
@@ -57,11 +61,11 @@ public class DashboardActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         authManager = AuthManager.getInstance(this);
 
-        AuthManager.User user = authManager.requireAuthenticated(this);
+        User user = authManager.requireAuthenticated(this);
         if (user == null) {
             return;
         }
-        if (user.role == AuthManager.Role.ADMIN) {
+        if (user.role == User.Role.ADMIN) {
             startActivity(new Intent(this, AdminDashboardActivity.class));
             finish();
             return;
@@ -90,9 +94,6 @@ public class DashboardActivity extends AppCompatActivity {
 
         refreshDashboardData();
 
-        findViewById(R.id.btn_notifications).setOnClickListener(v ->
-                startActivity(new Intent(this, MessagesActivity.class)));
-
         findViewById(R.id.btn_avatar).setOnClickListener(v ->
                 startActivity(new Intent(this, ProfileActivity.class)));
 
@@ -119,20 +120,8 @@ public class DashboardActivity extends AppCompatActivity {
         findViewById(R.id.qa_item_messages).setOnClickListener(v ->
                 startActivity(new Intent(this, MessagesActivity.class)));
 
-        // Center blue FAB: Quick Action (Upload proof or Open PDF Generator)
-        findViewById(R.id.btn_fab_add).setOnClickListener(v -> showQuickActionModal());
-
-        findViewById(R.id.dash_tab_home).setOnClickListener(v ->
-                Toast.makeText(this, "Dashboard Candidat actif", Toast.LENGTH_SHORT).show());
-
-        findViewById(R.id.dash_tab_housing).setOnClickListener(v ->
-                startActivity(new Intent(this, HousingActivity.class)));
-
-        findViewById(R.id.dash_tab_jobs).setOnClickListener(v ->
-                startActivity(new Intent(this, JobsActivity.class)));
-
-        findViewById(R.id.dash_tab_profile).setOnClickListener(v ->
-                startActivity(new Intent(this, ProfileActivity.class)));
+        // Barre de navigation unifiée Candidat
+        CandidateNavHelper.setup(this, CandidateNavHelper.TAB_HOME);
     }
 
     @Override
@@ -144,57 +133,58 @@ public class DashboardActivity extends AppCompatActivity {
     }
 
     private void refreshDashboardData() {
-        AuthManager.User user = authManager.getCurrentUser();
+        User user = authManager.getCurrentUser();
         if (user == null) return;
         tvUsername.setText(user.fullName);
+        ProfileAvatarHelper.loadAvatar(findViewById(R.id.btn_avatar), user);
 
-        List<AuthManager.VisaDocument> allDocs = authManager.getCandidateDocuments();
-        List<AuthManager.VisaDocument> proofDocs = new ArrayList<>();
+        List<VisaDocument> allDocs = authManager.documents().getCandidateDocuments();
+        List<VisaDocument> proofDocs = new ArrayList<>();
         nextActionDoc = null;
 
-        for (AuthManager.VisaDocument doc : allDocs) {
-            if (doc.category == AuthManager.DocumentCategory.UPLOADED_PROOF) {
+        for (VisaDocument doc : allDocs) {
+            if (doc.category == VisaDocument.Category.UPLOADED_PROOF) {
                 proofDocs.add(doc);
-                if (nextActionDoc == null && (doc.status == AuthManager.DocumentStatus.REJECTED
-                        || doc.status == AuthManager.DocumentStatus.MISSING)) {
+                if (nextActionDoc == null && (doc.status == VisaDocument.Status.REJECTED
+                        || doc.status == VisaDocument.Status.MISSING)) {
                     nextActionDoc = doc;
                 }
             }
         }
         if (nextActionDoc == null) {
-            for (AuthManager.VisaDocument doc : proofDocs) {
-                if (doc.status == AuthManager.DocumentStatus.PENDING_REVIEW) {
+            for (VisaDocument doc : proofDocs) {
+                if (doc.status == VisaDocument.Status.PENDING_REVIEW) {
                     nextActionDoc = doc;
                     break;
                 }
             }
         }
 
-        AuthManager.MobilityProfile profile = authManager.getCurrentMobilityProfile();
+        MobilityProfile profile = authManager.mobility().getCurrentMobilityProfile();
         int score = profile != null ? profile.visaReadinessScore : 20;
         pbReadiness.setProgress(score);
-        tvReadinessPct.setText(score + "% Complete");
+        tvReadinessPct.setText(score + "% complété");
         tvReadinessRing.setText(score + "%");
 
         if (nextActionDoc != null) {
-            if (nextActionDoc.status == AuthManager.DocumentStatus.REJECTED) {
-                tvNextStep.setText("Re-submit " + nextActionDoc.title + " for verification");
-            } else if (nextActionDoc.status == AuthManager.DocumentStatus.PENDING_REVIEW) {
-                tvNextStep.setText(nextActionDoc.title + " awaiting admin review");
+            if (nextActionDoc.status == VisaDocument.Status.REJECTED) {
+                tvNextStep.setText("Renvoyer : " + nextActionDoc.title);
+            } else if (nextActionDoc.status == VisaDocument.Status.PENDING_REVIEW) {
+                tvNextStep.setText(nextActionDoc.title + " en attente de validation admin");
             } else {
-                tvNextStep.setText("Submit " + nextActionDoc.title + " for verification");
+                tvNextStep.setText("Envoyer " + nextActionDoc.title + " pour vérification");
             }
         } else {
-            tvNextStep.setText("All required visa documents approved!");
+            tvNextStep.setText("Tous les justificatifs visa sont approuvés !");
         }
 
         checklistContainer.removeAllViews();
-        for (AuthManager.VisaDocument doc : proofDocs) {
+        for (VisaDocument doc : proofDocs) {
             checklistContainer.addView(buildChecklistCard(doc));
         }
     }
 
-    private LinearLayout buildChecklistCard(AuthManager.VisaDocument doc) {
+    private LinearLayout buildChecklistCard(VisaDocument doc) {
         int p16 = dp(16);
         int p10 = dp(10);
         int p12 = dp(12);
@@ -203,7 +193,7 @@ public class DashboardActivity extends AppCompatActivity {
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.HORIZONTAL);
         card.setGravity(Gravity.CENTER_VERTICAL);
-        card.setBackgroundResource(doc.status == AuthManager.DocumentStatus.REJECTED
+        card.setBackgroundResource(doc.status == VisaDocument.Status.REJECTED
                 ? R.drawable.bg_error_banner : R.drawable.bg_card_white);
         card.setPadding(p16, p16, p16, p16);
         card.setClickable(true);
@@ -216,13 +206,13 @@ public class DashboardActivity extends AppCompatActivity {
         // Left status icon
         ImageView icon = new ImageView(this);
         icon.setLayoutParams(new LinearLayout.LayoutParams(iconSize, iconSize));
-        if (doc.status == AuthManager.DocumentStatus.APPROVED) {
+        if (doc.status == VisaDocument.Status.APPROVED) {
             icon.setImageResource(R.drawable.ic_check_circle);
             icon.setColorFilter(Color.parseColor("#10B981"));
-        } else if (doc.status == AuthManager.DocumentStatus.PENDING_REVIEW) {
+        } else if (doc.status == VisaDocument.Status.PENDING_REVIEW) {
             icon.setImageResource(R.drawable.ic_info);
             icon.setColorFilter(Color.parseColor("#F59E0B"));
-        } else if (doc.status == AuthManager.DocumentStatus.REJECTED) {
+        } else if (doc.status == VisaDocument.Status.REJECTED) {
             icon.setImageResource(R.drawable.ic_info);
             icon.setColorFilter(Color.parseColor("#DC2626"));
         } else {
@@ -247,26 +237,26 @@ public class DashboardActivity extends AppCompatActivity {
 
         TextView tvSub = new TextView(this);
         tvSub.setTextSize(12f);
-        if (doc.status == AuthManager.DocumentStatus.APPROVED) {
-            tvSub.setText("Verified • " + doc.updatedAt);
+        if (doc.status == VisaDocument.Status.APPROVED) {
+            tvSub.setText("Vérifié • " + doc.updatedAt);
             tvSub.setTextColor(Color.parseColor("#10B981"));
-        } else if (doc.status == AuthManager.DocumentStatus.PENDING_REVIEW) {
+        } else if (doc.status == VisaDocument.Status.PENDING_REVIEW) {
             tvSub.setText("En cours de vérification par l'admin");
             tvSub.setTextColor(Color.parseColor("#D97706"));
-        } else if (doc.status == AuthManager.DocumentStatus.REJECTED) {
+        } else if (doc.status == VisaDocument.Status.REJECTED) {
             String reason = (doc.rejectionReason != null && !doc.rejectionReason.isEmpty())
                     ? doc.rejectionReason : "Document illisible ou expiré";
             tvSub.setText("Rejeté : " + reason);
             tvSub.setTextColor(Color.parseColor("#DC2626"));
         } else {
-            tvSub.setText("Waiting for provider upload");
+            tvSub.setText("En attente d'envoi");
             tvSub.setTextColor(ContextCompat.getColor(this, R.color.text_slate_500));
         }
         textCol.addView(tvSub);
         card.addView(textCol);
 
         // Right Action (Re-upload badge for REJECTED, chevron for MISSING)
-        if (doc.status == AuthManager.DocumentStatus.REJECTED) {
+        if (doc.status == VisaDocument.Status.REJECTED) {
             TextView btnReupload = new TextView(this);
             btnReupload.setText("Ré-uploader");
             btnReupload.setTextColor(Color.WHITE);
@@ -276,7 +266,7 @@ public class DashboardActivity extends AppCompatActivity {
             btnReupload.setPadding(dp(10), dp(6), dp(10), dp(6));
             btnReupload.setOnClickListener(v -> showUploadModal(doc));
             card.addView(btnReupload);
-        } else if (doc.status == AuthManager.DocumentStatus.MISSING) {
+        } else if (doc.status == VisaDocument.Status.MISSING) {
             ImageView chevron = new ImageView(this);
             chevron.setLayoutParams(new LinearLayout.LayoutParams(dp(20), dp(20)));
             chevron.setImageResource(R.drawable.ic_chevron_right);
@@ -284,9 +274,9 @@ public class DashboardActivity extends AppCompatActivity {
         }
 
         card.setOnClickListener(v -> {
-            if (doc.status == AuthManager.DocumentStatus.MISSING || doc.status == AuthManager.DocumentStatus.REJECTED) {
+            if (doc.status == VisaDocument.Status.MISSING || doc.status == VisaDocument.Status.REJECTED) {
                 showUploadModal(doc);
-            } else if (doc.status == AuthManager.DocumentStatus.PENDING_REVIEW) {
+            } else if (doc.status == VisaDocument.Status.PENDING_REVIEW) {
                 Toast.makeText(this, doc.title + " (" + doc.fileUrl + ") est en attente de validation admin.", Toast.LENGTH_SHORT).show();
             } else {
                 Toast.makeText(this, doc.title + " déjà approuvé (" + doc.documentCode + ")", Toast.LENGTH_SHORT).show();
@@ -296,7 +286,7 @@ public class DashboardActivity extends AppCompatActivity {
         return card;
     }
 
-    private void showUploadModal(AuthManager.VisaDocument doc) {
+    private void showUploadModal(VisaDocument doc) {
         pendingUploadType = doc.type;
         String sampleFile = doc.type.name().toLowerCase() + "_candidat.pdf";
         new AlertDialog.Builder(this)
@@ -305,7 +295,7 @@ public class DashboardActivity extends AppCompatActivity {
                 .setPositiveButton("Choisir un fichier", (d, w) ->
                         filePickerLauncher.launch(new String[]{"application/pdf", "image/jpeg", "image/png"}))
                 .setNeutralButton("Simuler upload (" + sampleFile + ")", (d, w) -> {
-                    AuthManager.AuthResult res = authManager.uploadProofDocument(doc.type, sampleFile);
+                    AuthResult res = authManager.documents().uploadProofDocument(doc.type, sampleFile);
                     if (res.success) {
                         Toast.makeText(this, "Justificatif envoyé à l'administrateur !", Toast.LENGTH_SHORT).show();
                         refreshDashboardData();
@@ -336,6 +326,30 @@ public class DashboardActivity extends AppCompatActivity {
                     }
                 })
                 .show();
+    }
+
+    private String copyUriToLocalUploads(Uri uri, String displayName) {
+        try {
+            File uploadsDir = new File(getFilesDir(), "uploads");
+            if (!uploadsDir.exists()) {
+                //noinspection ResultOfMethodCallIgnored
+                uploadsDir.mkdirs();
+            }
+            String safeName = displayName.replaceAll("[^a-zA-Z0-9._-]", "_");
+            File dest = new File(uploadsDir, System.currentTimeMillis() + "_" + safeName);
+            try (InputStream in = getContentResolver().openInputStream(uri);
+                 FileOutputStream out = new FileOutputStream(dest)) {
+                if (in == null) return displayName;
+                byte[] buf = new byte[8192];
+                int len;
+                while ((len = in.read(buf)) > 0) {
+                    out.write(buf, 0, len);
+                }
+            }
+            return dest.getAbsolutePath();
+        } catch (Exception e) {
+            return displayName;
+        }
     }
 
     private String resolveFileName(Uri uri) {

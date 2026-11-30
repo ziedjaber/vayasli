@@ -78,6 +78,44 @@
             android:paddingTop="16dp"
             android:paddingBottom="28dp">
 
+            <!-- Suivi des Réservations Visa Button -->
+            <LinearLayout
+                android:id="@+id/btn_admin_open_reservations"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bg_card_cta"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:contentDescription="Réservations"
+                    android:src="@drawable/ic_description"
+                    app:tint="#1D4ED8" />
+
+                <TextView
+                    android:id="@+id/tv_admin_reservations_label"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:text="Suivi des Réservations Visa"
+                    android:textColor="#0F172A"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:contentDescription="Ouvrir"
+                    android:src="@drawable/ic_chevron_right" />
+            </LinearLayout>
+
             <!-- + Ajouter un logement -->
             <LinearLayout
                 android:id="@+id/btn_admin_add_housing"
@@ -125,4 +163,7 @@
                 android:orientation="vertical" />
         </LinearLayout>
     </ScrollView>
+
+    <!-- Barre de navigation inférieure unifiée Administrateur -->
+    <include layout="@layout/view_admin_bottom_nav" />
 </LinearLayout>

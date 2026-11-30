@@ -69,6 +69,21 @@
             android:paddingTop="8dp"
             android:paddingBottom="28dp">
 
+            <androidx.cardview.widget.CardView
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:layout_marginBottom="14dp"
+                app:cardCornerRadius="13dp"
+                app:cardElevation="2dp">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="Logo Vayasli"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/img_vayasli_logo" />
+            </androidx.cardview.widget.CardView>
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

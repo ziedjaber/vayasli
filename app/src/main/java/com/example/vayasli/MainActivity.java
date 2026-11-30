@@ -31,13 +31,8 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void setupClickListeners() {
-        findViewById(R.id.btn_connexion).setOnClickListener(v -> {
-            if (authManager.isLoggedIn()) {
-                authManager.redirectAfterAuth(this);
-            } else {
-                startActivity(new Intent(MainActivity.this, LoginActivity.class));
-            }
-        });
+        findViewById(R.id.btn_connexion).setOnClickListener(v ->
+                startActivity(new Intent(MainActivity.this, LoginActivity.class)));
 
         findViewById(R.id.btn_start_free).setOnClickListener(v -> {
             if (authManager.isLoggedIn()) {

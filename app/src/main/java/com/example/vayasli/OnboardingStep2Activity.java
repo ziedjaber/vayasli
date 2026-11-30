@@ -44,7 +44,7 @@ public class OnboardingStep2Activity extends AppCompatActivity {
         if (extraCountry != null && !extraCountry.trim().isEmpty()) {
             selectedCountry = extraCountry.trim();
         }
-        targetCities = AuthManager.getCitiesForCountry(selectedCountry);
+        targetCities = MobilityRepository.getCitiesForCountry(selectedCountry);
 
         tvEducation = findViewById(R.id.tv_education_value);
         tvCity = findViewById(R.id.tv_city_value);

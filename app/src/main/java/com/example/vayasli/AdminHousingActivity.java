@@ -1,14 +1,19 @@
 package com.example.vayasli;
 
+import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.net.Uri;
 import android.os.Bundle;
 import android.text.InputType;
+import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.CheckBox;
 import android.widget.EditText;
+import android.widget.HorizontalScrollView;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.Spinner;
@@ -16,23 +21,48 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
  * Admin Housing CRUD Module (/admin/housing):
- * Full Admin control over Visa-Ready housing listings in SQLite (Create, Read, Update, Delete).
+ * Full Admin control over Visa-Ready housing listings in SQLite:
+ * Create, Edit, Multi-photo picker, Toggle Visa-Ready, Delete, View Reservations, and host attestation info.
  */
 public class AdminHousingActivity extends AppCompatActivity {
 
     private AuthManager authManager;
     private LinearLayout containerHousing;
-    private TextView tvCount;
+    private TextView tvCount, tvReservationsLabel;
+
+    private final List<String> pendingSelectedPhotos = new ArrayList<>();
+    private TextView activeDialogPhotosLabel;
+    private LinearLayout activeDialogPhotosPreview;
+
+    private final ActivityResultLauncher<String[]> multiPhotoPickerLauncher =
+            registerForActivityResult(new ActivityResultContracts.OpenMultipleDocuments(), uris -> {
+                if (uris != null && !uris.isEmpty()) {
+                    for (Uri uri : uris) {
+                        String path = copyHousingPhotoLocally(uri);
+                        if (path != null) {
+                            pendingSelectedPhotos.add(path);
+                        }
+                    }
+                    refreshDialogPhotosPreview();
+                    Toast.makeText(this, uris.size() + " photo(s) ajoutée(s) !", Toast.LENGTH_SHORT).show();
+                }
+            });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -53,24 +83,40 @@ public class AdminHousingActivity extends AppCompatActivity {
 
         containerHousing = findViewById(R.id.container_admin_housing);
         tvCount = findViewById(R.id.tv_admin_housing_count);
+        tvReservationsLabel = findViewById(R.id.tv_admin_reservations_label);
 
         findViewById(R.id.btn_back).setOnClickListener(v -> finish());
-        findViewById(R.id.btn_admin_add_housing).setOnClickListener(v -> showHousingFormDialog(null));
+        findViewById(R.id.btn_admin_open_reservations).setOnClickListener(v ->
+                startActivity(new Intent(this, AdminReservationsActivity.class)));
+        findViewById(R.id.btn_admin_add_housing).setOnClickListener(v ->
+                startActivity(new Intent(this, AdminHousingFormActivity.class)));
 
+        AdminNavHelper.setup(this, AdminNavHelper.TAB_HOUSING);
         refreshList();
     }
 
-    private void refreshList() {
-        List<AuthManager.HousingListing> list = authManager.adminGetAllHousing();
-        tvCount.setText("LOGEMENTS ENREGISTRÉS (" + list.size() + ")");
-        containerHousing.removeAllViews();
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (authManager != null && containerHousing != null) {
+            AdminNavHelper.setup(this, AdminNavHelper.TAB_HOUSING);
+        refreshList();
+        }
+    }
 
-        for (AuthManager.HousingListing item : list) {
+    private void refreshList() {
+        List<HousingListing> list = authManager.housing().adminGetAll();
+        tvCount.setText("LOGEMENTS ENREGISTRÉS (" + list.size() + ")");
+        int pendingRes = authManager.housing().adminQueryReservations("PENDING", null).size();
+        tvReservationsLabel.setText("Suivi des Réservations Visa (" + pendingRes + " en attente)");
+
+        containerHousing.removeAllViews();
+        for (HousingListing item : list) {
             containerHousing.addView(buildAdminCard(item));
         }
     }
 
-    private LinearLayout buildAdminCard(AuthManager.HousingListing h) {
+    private LinearLayout buildAdminCard(HousingListing h) {
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setBackgroundResource(R.drawable.bg_auth_card);
@@ -94,7 +140,7 @@ public class AdminHousingActivity extends AppCompatActivity {
         top.addView(tvTitle);
 
         TextView tvBadge = new TextView(this);
-        tvBadge.setText(h.isVisaReady ? "VISA-READY" : "STANDARD");
+        tvBadge.setText(h.isVisaReady ? "✓ VISA-READY" : "NON CERTIFIÉ");
         tvBadge.setTextSize(10f);
         tvBadge.setTypeface(null, Typeface.BOLD);
         tvBadge.setPadding(dp(8), dp(4), dp(8), dp(4));
@@ -107,18 +153,53 @@ public class AdminHousingActivity extends AppCompatActivity {
         String spots = "COLOCATION".equalsIgnoreCase(h.housingType)
                 ? " • " + h.occupiedSpots + "/" + h.totalSpots + " places" : "";
         tvMeta.setText(h.city + " (" + h.country + ") • " + h.monthlyRent + h.currencySymbol + "/mois • " + h.surfaceSqm + "m² • " + h.housingType + spots
-                + "\n" + h.address + (h.isAvailable ? " • Disponible" : " • Masqué"));
+                + "\n" + h.address + " • Hébergeur : " + h.hostFullName);
         tvMeta.setTextColor(Color.parseColor("#64748B"));
         tvMeta.setTextSize(12.5f);
         tvMeta.setPadding(0, dp(6), 0, dp(12));
         card.addView(tvMeta);
 
-        LinearLayout actions = new LinearLayout(this);
-        actions.setOrientation(LinearLayout.HORIZONTAL);
+        // Row 1 of actions: Modifier | Activer/Désactiver Visa-Ready
+        LinearLayout actions1 = new LinearLayout(this);
+        actions1.setOrientation(LinearLayout.HORIZONTAL);
 
         TextView btnEdit = makeBtn("Modifier", "#1D4ED8", R.drawable.bg_input_box);
-        btnEdit.setOnClickListener(v -> showHousingFormDialog(h));
-        actions.addView(btnEdit);
+        btnEdit.setOnClickListener(v -> {
+            Intent intent = new Intent(this, AdminHousingFormActivity.class);
+            intent.putExtra("housingId", h.id);
+            startActivity(intent);
+        });
+        actions1.addView(btnEdit);
+
+        TextView btnToggleVisa = makeBtn(
+                h.isVisaReady ? "Désactiver Visa" : "Activer Visa-Ready",
+                h.isVisaReady ? "#D97706" : "#059669",
+                h.isVisaReady ? R.drawable.bg_icon_amber : R.drawable.bg_badge_green_soft);
+        ((LinearLayout.LayoutParams) btnToggleVisa.getLayoutParams()).leftMargin = dp(8);
+        btnToggleVisa.setOnClickListener(v -> {
+            authManager.housing().adminToggleVisaReady(h.id, !h.isVisaReady);
+            Toast.makeText(this, !h.isVisaReady ? "Logement certifié Visa-Ready" : "Badge Visa-Ready désactivé", Toast.LENGTH_SHORT).show();
+            AdminNavHelper.setup(this, AdminNavHelper.TAB_HOUSING);
+        refreshList();
+        });
+        actions1.addView(btnToggleVisa);
+        card.addView(actions1);
+
+        // Row 2 of actions: Voir réservations | Supprimer
+        LinearLayout actions2 = new LinearLayout(this);
+        actions2.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout.LayoutParams a2lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        a2lp.topMargin = dp(8);
+        actions2.setLayoutParams(a2lp);
+
+        TextView btnRes = makeBtn("Voir réservations", "#1D4ED8", R.drawable.bg_chip_selected_soft);
+        btnRes.setOnClickListener(v -> {
+            Intent intent = new Intent(this, AdminReservationsActivity.class);
+            intent.putExtra("housingId", h.id);
+            startActivity(intent);
+        });
+        actions2.addView(btnRes);
 
         TextView btnDel = makeBtn("Supprimer", "#DC2626", R.drawable.bg_error_banner);
         ((LinearLayout.LayoutParams) btnDel.getLayoutParams()).leftMargin = dp(8);
@@ -126,19 +207,20 @@ public class AdminHousingActivity extends AppCompatActivity {
                 .setTitle("Supprimer ce logement ?")
                 .setMessage("Supprimer « " + h.title + " » de la base SQLite ?")
                 .setPositiveButton("Supprimer", (d, w) -> {
-                    authManager.adminDeleteHousing(h.id);
+                    authManager.housing().adminDelete(h.id);
                     Toast.makeText(this, "Logement supprimé.", Toast.LENGTH_SHORT).show();
-                    refreshList();
+                    AdminNavHelper.setup(this, AdminNavHelper.TAB_HOUSING);
+        refreshList();
                 })
                 .setNegativeButton("Annuler", null)
                 .show());
-        actions.addView(btnDel);
+        actions2.addView(btnDel);
+        card.addView(actions2);
 
-        card.addView(actions);
         return card;
     }
 
-    private void showHousingFormDialog(AuthManager.HousingListing existing) {
+    private void showHousingFormDialog(HousingListing existing) {
         boolean isEdit = existing != null;
 
         ScrollView scroll = new ScrollView(this);
@@ -166,15 +248,25 @@ public class AdminHousingActivity extends AppCompatActivity {
         EditText etRent = addField(form, "Loyer mensuel (nombre)", isEdit ? String.valueOf(existing.monthlyRent) : "850", InputType.TYPE_CLASS_NUMBER);
         EditText etSqm = addField(form, "Surface (m²)", isEdit ? String.valueOf(existing.surfaceSqm) : "22", InputType.TYPE_CLASS_NUMBER);
 
-        String[] types = {"STUDIO", "COLOCATION"};
+        String[] types = {"STUDIO", "COLOCATION", "APARTMENT"};
         Spinner spType = new Spinner(this);
         spType.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, types));
-        if (isEdit && "COLOCATION".equalsIgnoreCase(existing.housingType)) spType.setSelection(1);
+        if (isEdit) {
+            if ("COLOCATION".equalsIgnoreCase(existing.housingType)) spType.setSelection(1);
+            else if ("APARTMENT".equalsIgnoreCase(existing.housingType)) spType.setSelection(2);
+        }
         form.addView(spType);
 
         EditText etTotalSpots = addField(form, "Places totales (colocation)", isEdit ? String.valueOf(existing.totalSpots) : "1", InputType.TYPE_CLASS_NUMBER);
         EditText etOccSpots = addField(form, "Places occupées", isEdit ? String.valueOf(existing.occupiedSpots) : "0", InputType.TYPE_CLASS_NUMBER);
         EditText etAmenities = addField(form, "Équipements (séparés par virgule)", isEdit ? existing.amenities : "Meublé,Charges incl.,Fibre Optique", InputType.TYPE_CLASS_TEXT);
+        EditText etHostName = addField(form, "Nom complet du bailleur / hébergeur", isEdit ? existing.hostFullName : "M. Jean-Pierre Laurent", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS);
+        EditText etHostBirth = addField(form, "Date & lieu de naissance bailleur (attestation)", isEdit ? existing.hostBirthInfo : "né le 14/05/1975 à Paris", InputType.TYPE_CLASS_TEXT);
+
+        CheckBox cbFurnished = new CheckBox(this);
+        cbFurnished.setText("Logement Meublé");
+        cbFurnished.setChecked(!isEdit || existing.isFurnished);
+        form.addView(cbFurnished);
 
         CheckBox cbVisa = new CheckBox(this);
         cbVisa.setText("Certifié VISA-READY");
@@ -186,6 +278,40 @@ public class AdminHousingActivity extends AppCompatActivity {
         cbAvail.setChecked(!isEdit || existing.isAvailable);
         form.addView(cbAvail);
 
+        // Multi-Photo Picker Section
+        pendingSelectedPhotos.clear();
+        if (isEdit && existing.galleryImages != null && !existing.galleryImages.trim().isEmpty()) {
+            pendingSelectedPhotos.addAll(existing.getGalleryList());
+        }
+
+        TextView btnPickPhotos = new TextView(this);
+        btnPickPhotos.setText("Sélectionner plusieurs photos");
+        btnPickPhotos.setTextColor(Color.WHITE);
+        btnPickPhotos.setTextSize(13f);
+        btnPickPhotos.setTypeface(null, Typeface.BOLD);
+        btnPickPhotos.setGravity(Gravity.CENTER);
+        btnPickPhotos.setBackgroundResource(R.drawable.bg_button_primary);
+        LinearLayout.LayoutParams ppLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(42));
+        ppLp.topMargin = dp(12);
+        btnPickPhotos.setLayoutParams(ppLp);
+        btnPickPhotos.setOnClickListener(v ->
+                multiPhotoPickerLauncher.launch(new String[]{"image/jpeg", "image/png", "image/webp", "image/*"}));
+        form.addView(btnPickPhotos);
+
+        activeDialogPhotosLabel = new TextView(this);
+        activeDialogPhotosLabel.setTextColor(Color.parseColor("#64748B"));
+        activeDialogPhotosLabel.setTextSize(12f);
+        activeDialogPhotosLabel.setPadding(0, dp(6), 0, dp(6));
+        form.addView(activeDialogPhotosLabel);
+
+        HorizontalScrollView hsv = new HorizontalScrollView(this);
+        activeDialogPhotosPreview = new LinearLayout(this);
+        activeDialogPhotosPreview.setOrientation(LinearLayout.HORIZONTAL);
+        hsv.addView(activeDialogPhotosPreview);
+        form.addView(hsv);
+        refreshDialogPhotosPreview();
+
         new AlertDialog.Builder(this)
                 .setTitle(isEdit ? "Modifier le logement" : "Ajouter un logement Visa-Ready")
                 .setView(scroll)
@@ -196,30 +322,77 @@ public class AdminHousingActivity extends AppCompatActivity {
                     int occ = parseIntSafe(etOccSpots.getText().toString(), 0);
                     String country = countries[spCountry.getSelectedItemPosition()];
                     String type = types[spType.getSelectedItemPosition()];
+                    String galleryJoined = pendingSelectedPhotos.isEmpty() ? null : TextUtils.join("|", pendingSelectedPhotos);
 
-                    AuthManager.AuthResult res;
+                    AuthResult res;
                     if (isEdit) {
-                        res = authManager.adminUpdateHousing(
+                        res = authManager.housing().adminUpdate(
                                 existing.id, etTitle.getText().toString(), etDesc.getText().toString(),
                                 country, etCity.getText().toString(), etAddress.getText().toString(),
                                 rent, sqm, type, total, occ, etAmenities.getText().toString(),
-                                cbVisa.isChecked(), cbAvail.isChecked());
+                                cbFurnished.isChecked(), cbVisa.isChecked(), cbAvail.isChecked(),
+                                etHostName.getText().toString(), etHostBirth.getText().toString(),
+                                galleryJoined);
                     } else {
-                        res = authManager.adminCreateHousing(
+                        res = authManager.housing().adminCreate(
                                 etTitle.getText().toString(), etDesc.getText().toString(),
                                 country, etCity.getText().toString(), etAddress.getText().toString(),
                                 rent, sqm, type, total, occ, etAmenities.getText().toString(),
-                                "COLOCATION".equals(type) ? "marais" : "paris", cbVisa.isChecked());
+                                "COLOCATION".equals(type) ? "marais" : "paris",
+                                cbFurnished.isChecked(), cbVisa.isChecked(),
+                                etHostName.getText().toString(), etHostBirth.getText().toString(),
+                                galleryJoined);
                     }
                     if (!res.success) {
                         Toast.makeText(this, res.errorMessage, Toast.LENGTH_LONG).show();
                     } else {
-                        Toast.makeText(this, isEdit ? "Logement mis à jour !" : "Logement ajouté !", Toast.LENGTH_SHORT).show();
-                        refreshList();
+                        Toast.makeText(this, isEdit ? "Logement mis à jour !" : "Logement ajouté avec ses photos !", Toast.LENGTH_SHORT).show();
+                        AdminNavHelper.setup(this, AdminNavHelper.TAB_HOUSING);
+        refreshList();
                     }
                 })
                 .setNegativeButton("Annuler", null)
                 .show();
+    }
+
+    private void refreshDialogPhotosPreview() {
+        if (activeDialogPhotosLabel == null || activeDialogPhotosPreview == null) return;
+        activeDialogPhotosLabel.setText(pendingSelectedPhotos.isEmpty()
+                ? "Aucune photo sélectionnée (photos par défaut utilisées)"
+                : pendingSelectedPhotos.size() + " photo(s) sélectionnée(s) pour ce logement :");
+        activeDialogPhotosPreview.removeAllViews();
+        for (String path : pendingSelectedPhotos) {
+            ImageView iv = new ImageView(this);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(64), dp(48));
+            lp.setMarginEnd(dp(6));
+            iv.setLayoutParams(lp);
+            iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            ImageLoader.loadInto(iv, path, R.drawable.photo_housing_bastille);
+            activeDialogPhotosPreview.addView(iv);
+        }
+    }
+
+    private String copyHousingPhotoLocally(Uri uri) {
+        try {
+            File dir = new File(getFilesDir(), "housing_photos");
+            if (!dir.exists()) {
+                //noinspection ResultOfMethodCallIgnored
+                dir.mkdirs();
+            }
+            File dest = new File(dir, "housing_" + System.currentTimeMillis() + "_" + (int) (Math.random() * 10000) + ".jpg");
+            try (InputStream in = getContentResolver().openInputStream(uri);
+                 FileOutputStream out = new FileOutputStream(dest)) {
+                if (in == null) return null;
+                byte[] buf = new byte[8192];
+                int len;
+                while ((len = in.read(buf)) > 0) {
+                    out.write(buf, 0, len);
+                }
+            }
+            return dest.getAbsolutePath();
+        } catch (Exception e) {
+            return null;
+        }
     }
 
     private EditText addField(LinearLayout parent, String hint, String value, int inputType) {

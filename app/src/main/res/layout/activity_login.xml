@@ -54,19 +54,19 @@
             android:paddingBottom="28dp">
 
             <!-- Brand Logo + Heading -->
-            <LinearLayout
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:background="@drawable/bg_auth_button"
-                android:gravity="center">
+            <androidx.cardview.widget.CardView
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="2dp">
 
                 <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:contentDescription="Vayasli Logo"
-                    android:src="@drawable/ic_travel_explore"
-                    app:tint="#FFFFFF" />
-            </LinearLayout>
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="Logo Vayasli"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/img_vayasli_logo" />
+            </androidx.cardview.widget.CardView>
 
             <TextView
                 android:layout_width="match_parent"
@@ -292,62 +292,6 @@
                         android:contentDescription="Continuer"
                         android:src="@drawable/ic_east"
                         app:tint="#FFFFFF" />
-                </LinearLayout>
-
-                <!-- Divider: Ou continuer avec -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginVertical="20dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <View
-                        android:layout_width="0dp"
-                        android:layout_height="1dp"
-                        android:layout_weight="1"
-                        android:background="#E2E8F0" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="12dp"
-                        android:text="Ou continuer avec"
-                        android:textColor="#64748B"
-                        android:textSize="12sp" />
-
-                    <View
-                        android:layout_width="0dp"
-                        android:layout_height="1dp"
-                        android:layout_weight="1"
-                        android:background="#E2E8F0" />
-                </LinearLayout>
-
-                <!-- Google OAuth Button (CANDIDAT role by default) -->
-                <LinearLayout
-                    android:id="@+id/btn_google_oauth"
-                    android:layout_width="match_parent"
-                    android:layout_height="52dp"
-                    android:background="@drawable/bg_auth_card"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center"
-                    android:orientation="horizontal">
-
-                    <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:contentDescription="Google"
-                        android:src="@drawable/ic_google" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="10dp"
-                        android:text="Continuer avec Google"
-                        android:textColor="#0F172A"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
                 </LinearLayout>
             </LinearLayout>
 

@@ -70,7 +70,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="My Visa Documents"
+                android:text="Mes Documents Visa"
                 android:textColor="@color/text_slate_900"
                 android:textSize="26sp"
                 android:textStyle="bold" />
@@ -80,7 +80,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:layout_marginBottom="20dp"
-                android:text="Ready for your mobility application"
+                android:text="Prêt pour votre demande de mobilité"
                 android:textColor="@color/text_slate_500"
                 android:textSize="14sp" />
 
@@ -108,7 +108,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Visa Readiness"
+                            android:text="Préparation Visa"
                             android:textColor="@color/text_slate_900"
                             android:textSize="17sp"
                             android:textStyle="bold" />
@@ -118,7 +118,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:text="96% Completed"
+                            android:text="96% complété"
                             android:textColor="@color/text_slate_500"
                             android:textSize="13sp" />
                     </LinearLayout>
@@ -167,7 +167,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="10dp"
-                        android:text="Housing document generated"
+                        android:text="Attestation de logement générée"
                         android:textColor="@color/text_slate_700"
                         android:textSize="13sp" />
                 </LinearLayout>
@@ -190,7 +190,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="10dp"
-                        android:text="Budget simulation complete"
+                        android:text="Simulation budget complétée"
                         android:textColor="@color/text_slate_700"
                         android:textSize="13sp" />
                 </LinearLayout>
@@ -214,7 +214,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="10dp"
-                        android:text="Financial resources proof needed"
+                        android:text="Justificatif financier à valider"
                         android:textColor="@color/text_slate_500"
                         android:textSize="13sp" />
                 </LinearLayout>
@@ -233,7 +233,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:letterSpacing="0.06"
-                    android:text="GENERATED FILES"
+                    android:text="FICHIERS GÉNÉRÉS"
                     android:textColor="@color/text_slate_500"
                     android:textSize="12sp"
                     android:textStyle="bold" />
@@ -311,7 +311,7 @@
                         android:background="@drawable/bg_badge_green_soft"
                         android:paddingHorizontal="10dp"
                         android:paddingVertical="4dp"
-                        android:text="READY"
+                        android:text="PRÊT"
                         android:textColor="@color/success_dark"
                         android:textSize="10sp"
                         android:textStyle="bold" />
@@ -391,7 +391,7 @@
                         android:background="@drawable/bg_badge_green_soft"
                         android:paddingHorizontal="10dp"
                         android:paddingVertical="4dp"
-                        android:text="READY"
+                        android:text="PRÊT"
                         android:textColor="@color/success_dark"
                         android:textSize="10sp"
                         android:textStyle="bold" />
@@ -414,145 +414,6 @@
         </LinearLayout>
     </ScrollView>
 
-    <!-- Bottom Navigation (Docs, Explore, Chat, Jobs, Profile) -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@drawable/bg_bottom_nav"
-        android:elevation="8dp"
-        android:orientation="horizontal"
-        android:paddingHorizontal="8dp"
-        android:paddingVertical="10dp">
-
-        <LinearLayout
-            android:id="@+id/nav_docs"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:contentDescription="Docs"
-                android:src="@drawable/ic_folder"
-                app:tint="@color/primary" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
-                android:text="Docs"
-                android:textColor="@color/primary"
-                android:textSize="10sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/nav_explore"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:contentDescription="Explore"
-                android:src="@drawable/ic_search"
-                app:tint="@color/text_slate_400" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
-                android:text="Explore"
-                android:textColor="@color/text_slate_400"
-                android:textSize="10sp" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/nav_chat"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:contentDescription="Chat"
-                android:src="@drawable/ic_chat"
-                app:tint="@color/text_slate_400" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
-                android:text="Chat"
-                android:textColor="@color/text_slate_400"
-                android:textSize="10sp" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/nav_jobs"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:contentDescription="Jobs"
-                android:src="@drawable/ic_work"
-                app:tint="@color/text_slate_400" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
-                android:text="Jobs"
-                android:textColor="@color/text_slate_400"
-                android:textSize="10sp" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/nav_profile"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:contentDescription="Profile"
-                android:src="@drawable/ic_person"
-                app:tint="@color/text_slate_400" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
-                android:text="Profile"
-                android:textColor="@color/text_slate_400"
-                android:textSize="10sp" />
-        </LinearLayout>
-    </LinearLayout>
+    <!-- Barre de navigation inférieure unifiée Candidat -->
+    <include layout="@layout/view_candidate_bottom_nav" />
 </LinearLayout>

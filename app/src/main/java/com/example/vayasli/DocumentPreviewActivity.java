@@ -54,7 +54,7 @@ public class DocumentPreviewActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         AuthManager authManager = AuthManager.getInstance(this);
-        AuthManager.User user = authManager.requireAuthenticated(this);
+        User user = authManager.requireAuthenticated(this);
         if (user == null) {
             return;
         }
@@ -68,7 +68,7 @@ public class DocumentPreviewActivity extends AppCompatActivity {
             return insets;
         });
 
-        AuthManager.MobilityProfile profile = authManager.getCurrentMobilityProfile();
+        MobilityProfile profile = authManager.mobility().getCurrentMobilityProfile();
         String fullName = user.fullName;
         String nationality = profile != null ? profile.nationality : "Tunisie";
         String country = profile != null ? profile.destinationCountry : "France";
@@ -79,10 +79,10 @@ public class DocumentPreviewActivity extends AppCompatActivity {
 
         String docId = getIntent().getStringExtra("docId");
         String docTypeStr = getIntent().getStringExtra("docType");
-        AuthManager.VisaDocument doc = docId != null ? authManager.getDocumentById(docId) : null;
+        VisaDocument doc = docId != null ? authManager.documents().getDocumentById(docId) : null;
 
         boolean isMotivation = "LETTRE_MOTIVATION".equals(docTypeStr)
-                || (doc != null && doc.type == AuthManager.DocumentType.LETTRE_MOTIVATION);
+                || (doc != null && doc.type == VisaDocument.Type.LETTRE_MOTIVATION);
 
         if (doc != null) {
             docCode = doc.documentCode;
@@ -97,6 +97,8 @@ public class DocumentPreviewActivity extends AppCompatActivity {
 
         String extraHousingTitle = getIntent().getStringExtra("housingTitle");
         String extraHousingAddr = getIntent().getStringExtra("housingAddress");
+        String extraHostName = getIntent().getStringExtra("hostFullName");
+        String extraHostBirth = getIntent().getStringExtra("hostBirthInfo");
 
         if (isMotivation) {
             docHeading = "Lettre de\nMotivation Visa";
@@ -109,11 +111,13 @@ public class DocumentPreviewActivity extends AppCompatActivity {
             footerSignature = "Généré automatiquement par Vayasli • Réf. " + docCode + " • Candidat : " + fullName;
         } else {
             docHeading = "Attestation\nd'Hébergement";
+            String hostName = (extraHostName != null && !extraHostName.isEmpty()) ? extraHostName : "M. Jean-Pierre Laurent";
+            String hostBirth = (extraHostBirth != null && !extraHostBirth.isEmpty()) ? extraHostBirth : "né(e) le 14/05/1975 à " + city;
             String residenceDesc = (extraHousingTitle != null && !extraHousingTitle.isEmpty())
                     ? "« " + extraHousingTitle + " » situé au " + (extraHousingAddr != null ? extraHousingAddr : city)
                     : "un logement certifié Visa-Ready à " + city + ", " + country;
-            paragraph1 = "Je soussigné(e), Administration Vayasli Housing Partner, certifie mettre à disposition " + residenceDesc + ", conforme aux exigences consulaires.";
-            paragraph2 = "Certifie sur l'honneur héberger à compter du " + arrival + " M./Mme " + fullName
+            paragraph1 = "Je soussigné(e) " + hostName + ", " + hostBirth + ", agissant pour le logement " + residenceDesc + ", certifie sur l'honneur la mise à disposition d'un hébergement conforme Visa-Ready.";
+            paragraph2 = "Certifie héberger à compter du " + arrival + " M./Mme " + fullName
                     + ", de nationalité " + nationality + ", dans le cadre de son programme « " + education + " » à " + city + " (" + country + ").\n\n"
                     + "Cette attestation officielle est délivrée pour servir et valoir ce que de droit auprès des autorités consulaires.";
             footerSignature = "Document certifié Vayasli • Réf. " + docCode + " • Budget vérifié : " + budget;
@@ -134,16 +138,7 @@ public class DocumentPreviewActivity extends AppCompatActivity {
         findViewById(R.id.btn_print).setOnClickListener(v -> printOfficialPdf());
         findViewById(R.id.btn_download).setOnClickListener(v -> downloadOfficialPdf());
 
-        findViewById(R.id.nav_docs).setOnClickListener(v ->
-                startActivity(new Intent(this, VisaDocumentsActivity.class)));
-        findViewById(R.id.nav_explore).setOnClickListener(v ->
-                startActivity(new Intent(this, HousingActivity.class)));
-        findViewById(R.id.nav_chat).setOnClickListener(v ->
-                startActivity(new Intent(this, MessagesActivity.class)));
-        findViewById(R.id.nav_jobs).setOnClickListener(v ->
-                startActivity(new Intent(this, JobsActivity.class)));
-        findViewById(R.id.nav_profile).setOnClickListener(v ->
-                startActivity(new Intent(this, ProfileActivity.class)));
+        CandidateNavHelper.setup(this, CandidateNavHelper.TAB_HOME);
     }
 
     private PdfDocument buildPdfDocument() {

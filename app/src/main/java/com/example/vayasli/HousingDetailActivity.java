@@ -30,23 +30,12 @@ public class HousingDetailActivity extends AppCompatActivity {
         findViewById(R.id.thumb_3).setOnClickListener(v -> imgHero.setImageResource(R.drawable.img_apartment_bordeaux));
 
         findViewById(R.id.btn_back).setOnClickListener(v -> finish());
-        findViewById(R.id.btn_notifications).setOnClickListener(v ->
-                startActivity(new Intent(this, MessagesActivity.class)));
         findViewById(R.id.btn_avatar).setOnClickListener(v ->
                 startActivity(new Intent(this, ProfileActivity.class)));
 
         findViewById(R.id.btn_contact_owner).setOnClickListener(v ->
                 startActivity(new Intent(this, MessagesActivity.class)));
 
-        findViewById(R.id.nav_home).setOnClickListener(v ->
-                startActivity(new Intent(this, DashboardActivity.class)));
-        findViewById(R.id.nav_housing).setOnClickListener(v ->
-                startActivity(new Intent(this, HousingActivity.class)));
-        findViewById(R.id.nav_jobs_center).setOnClickListener(v ->
-                startActivity(new Intent(this, JobsActivity.class)));
-        findViewById(R.id.nav_visas).setOnClickListener(v ->
-                startActivity(new Intent(this, VisaDocumentsActivity.class)));
-        findViewById(R.id.nav_profile).setOnClickListener(v ->
-                startActivity(new Intent(this, ProfileActivity.class)));
+        CandidateNavHelper.setup(this, CandidateNavHelper.TAB_HOUSING);
     }
 }

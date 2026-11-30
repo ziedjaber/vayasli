@@ -2,10 +2,14 @@ package com.example.vayasli;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.InputType;
+import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
@@ -14,12 +18,14 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class PremiumActivity extends AppCompatActivity {
 
+    private AuthManager authManager;
     private TextView toggleMonthly, toggleAnnual, tvPrice;
+    private boolean isAnnual = true;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        AuthManager authManager = AuthManager.getInstance(this);
+        authManager = AuthManager.getInstance(this);
 
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_premium);
@@ -39,24 +45,14 @@ public class PremiumActivity extends AppCompatActivity {
 
         findViewById(R.id.btn_back).setOnClickListener(v -> finish());
 
-        findViewById(R.id.btn_subscribe_premium).setOnClickListener(v -> {
-            authManager.upgradeCurrentUserToPremium();
-            Toast.makeText(this, "Abonnement Premium Vayasli activé !", Toast.LENGTH_LONG).show();
-            startActivity(new Intent(this, ProfileActivity.class));
-            finish();
-        });
+        findViewById(R.id.btn_subscribe_premium).setOnClickListener(v -> showStripeCheckoutDialog());
 
-        findViewById(R.id.nav_home).setOnClickListener(v ->
-                startActivity(new Intent(this, DashboardActivity.class)));
-        findViewById(R.id.nav_housing).setOnClickListener(v ->
-                startActivity(new Intent(this, HousingActivity.class)));
-        findViewById(R.id.nav_jobs).setOnClickListener(v ->
-                startActivity(new Intent(this, JobsActivity.class)));
-        findViewById(R.id.nav_profile).setOnClickListener(v ->
-                startActivity(new Intent(this, ProfileActivity.class)));
+        // Barre de navigation unifiée Candidat
+        CandidateNavHelper.setup(this, CandidateNavHelper.TAB_PROFILE);
     }
 
     private void selectBilling(boolean annual) {
+        isAnnual = annual;
         int primary = ContextCompat.getColor(this, R.color.primary);
         int muted = ContextCompat.getColor(this, R.color.text_slate_600);
 
@@ -73,5 +69,85 @@ public class PremiumActivity extends AppCompatActivity {
             toggleAnnual.setTextColor(muted);
             tvPrice.setText("18,99€");
         }
+    }
+
+    private void showStripeCheckoutDialog() {
+        int amountCents = isAnnual ? 1499 : 1899;
+        String priceLabel = isAnnual ? "14,99 € (Abonnement Annuel)" : "18,99 € (Abonnement Mensuel)";
+
+        int pad = Math.round(18 * getResources().getDisplayMetrics().density);
+        LinearLayout form = new LinearLayout(this);
+        form.setOrientation(LinearLayout.VERTICAL);
+        form.setPadding(pad, pad, pad, pad);
+
+        TextView info = new TextView(this);
+        info.setText("Paiement sécurisé Stripe — Mode Test\nMontant : " + priceLabel + "\nCarte test Visa pré-remplie :");
+        info.setTextSize(13f);
+        form.addView(info);
+
+        EditText etCard = new EditText(this);
+        etCard.setHint("Numéro de carte");
+        etCard.setText("4242 4242 4242 4242");
+        etCard.setInputType(InputType.TYPE_CLASS_NUMBER);
+        form.addView(etCard);
+
+        EditText etExp = new EditText(this);
+        etExp.setHint("Expiration (MM/AA)");
+        etExp.setText("12/28");
+        form.addView(etExp);
+
+        EditText etCvc = new EditText(this);
+        etCvc.setHint("CVC");
+        etCvc.setText("424");
+        etCvc.setInputType(InputType.TYPE_CLASS_NUMBER);
+        form.addView(etCvc);
+
+        new AlertDialog.Builder(this)
+                .setTitle("Paiement Stripe (Test Mode)")
+                .setView(form)
+                .setPositiveButton("Payer " + (isAnnual ? "14,99 €" : "18,99 €"), (d, w) -> {
+                    String cardDigits = etCard.getText().toString().replaceAll("\\s+", "");
+                    if (cardDigits.length() < 12) {
+                        Toast.makeText(this, "Numéro de carte invalide.", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    processStripePayment(amountCents, "Vayasli Premium - " + priceLabel);
+                })
+                .setNegativeButton("Annuler", null)
+                .show();
+    }
+
+    private void processStripePayment(int amountCents, String description) {
+        AlertDialog loading = new AlertDialog.Builder(this)
+                .setTitle("Traitement Stripe...")
+                .setMessage("Connexion à l'API Stripe Mode Test en cours...")
+                .setCancelable(false)
+                .show();
+
+        User current = authManager.getCurrentUser();
+        String email = current != null ? current.email : "";
+
+        StripePaymentManager.payWithTestCard(amountCents, description, email, new StripePaymentManager.Callback() {
+            @Override
+            public void onSuccess(String paymentIntentId, String status) {
+                if (loading.isShowing()) loading.dismiss();
+                authManager.upgradeCurrentUserToPremium();
+                new AlertDialog.Builder(PremiumActivity.this)
+                        .setTitle("✓ Paiement Stripe réussi !")
+                        .setMessage("Votre abonnement Vayasli Premium est activé.\n\nTransaction Stripe : " + paymentIntentId + "\nStatut : " + status + "\nMode : TEST")
+                        .setPositiveButton("Retour au profil", (d, w) -> {
+                            startActivity(new Intent(PremiumActivity.this, ProfileActivity.class));
+                            finish();
+                        })
+                        .setCancelable(false)
+                        .show();
+            }
+
+            @Override
+            public void onError(String message) {
+                if (loading.isShowing()) loading.dismiss();
+                Toast.makeText(PremiumActivity.this, message, Toast.LENGTH_LONG).show();
+            }
+        });
     }
 }

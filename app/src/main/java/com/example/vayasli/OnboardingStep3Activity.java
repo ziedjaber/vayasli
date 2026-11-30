@@ -47,7 +47,7 @@ public class OnboardingStep3Activity extends AppCompatActivity {
         if (c != null && !c.isEmpty()) selectedCountry = c;
         if (e != null && !e.isEmpty()) selectedEducation = e;
         if (ct != null && !ct.isEmpty()) selectedCity = ct;
-        currencySymbol = AuthManager.getCurrencyForCountry(selectedCountry);
+        currencySymbol = MobilityRepository.getCurrencyForCountry(selectedCountry);
 
         tvBudgetValue = findViewById(R.id.tv_budget_value);
         tvArrivalDate = findViewById(R.id.tv_arrival_date);
