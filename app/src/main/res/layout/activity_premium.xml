@@ -319,7 +319,7 @@
                 app:drawableStartCompat="@drawable/ic_lock"
                 app:drawableTint="@color/text_slate_400" />
 
-            <!-- Subscribe Button -->
+            <!-- Subscribe Button (masqué si l'utilisateur est déjà Premium) -->
             <LinearLayout
                 android:id="@+id/btn_subscribe_premium"
                 android:layout_width="match_parent"
@@ -334,7 +334,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Passer au Premium"
+                    android:text="Payer avec Stripe"
                     android:textColor="@color/white"
                     android:textSize="15sp"
                     android:textStyle="bold" />
@@ -347,6 +347,21 @@
                     android:src="@drawable/ic_east"
                     app:tint="@color/white" />
             </LinearLayout>
+
+            <!-- Bannière verte affichée lorsque l'utilisateur est déjà membre Premium -->
+            <TextView
+                android:id="@+id/tv_premium_active_banner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_badge_green_soft"
+                android:gravity="center"
+                android:padding="16dp"
+                android:text="Vous êtes membre Premium ✓ (Matching prioritaire, docs illimités, etc.)"
+                android:textColor="@color/success_dark"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
 
             <TextView
                 android:layout_width="wrap_content"

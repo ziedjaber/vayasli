@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/admin_housing_form_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_light"
+    android:orientation="vertical">
+
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#FFFFFF"
+        android:elevation="2dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="14dp">
+
+        <FrameLayout
+            android:id="@+id/btn_back"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="12dp"
+            android:background="@drawable/bg_auth_card"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_gravity="center"
+                android:contentDescription="Retour"
+                android:src="@drawable/ic_chevron_left"
+                app:tint="#1D4ED8" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Logements"
+                android:textColor="#6E7571"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tv_form_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Ajouter un logement"
+                android:textColor="#1D211F"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Form Body -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <!-- Card 1: Photos -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_card_white"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="GALERIE PHOTOS"
+                    android:textColor="#6E7571"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btn_pick_housing_photos"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_button_primary"
+                    android:clickable="true"
+                    android:drawablePadding="8dp"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:paddingHorizontal="16dp"
+                    android:text="Sélectionner plusieurs photos"
+                    android:textColor="#FFFFFF"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    app:drawableStartCompat="@drawable/ic_add"
+                    app:drawableTint="#FFFFFF" />
+
+                <TextView
+                    android:id="@+id/tv_selected_photos_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Aucune photo sélectionnée"
+                    android:textColor="#6E7571"
+                    android:textSize="12sp" />
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:id="@+id/container_selected_photos"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal" />
+                </HorizontalScrollView>
+            </LinearLayout>
+
+            <!-- Card 2: Informations générales -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_card_white"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:text="INFORMATIONS GÉNÉRALES"
+                    android:textColor="#6E7571"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/et_h_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/bg_input_box"
+                    android:hint="Titre (ex: Studio lumineux Bastille)"
+                    android:paddingHorizontal="14dp"
+                    android:textColor="#1D211F"
+                    android:textSize="14sp" />
+
+                <EditText
+                    android:id="@+id/et_h_desc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/bg_input_box"
+                    android:gravity="top"
+                    android:hint="Description complète du logement"
+                    android:inputType="textMultiLine"
+                    android:minLines="3"
+                    android:padding="12dp"
+                    android:textColor="#1D211F"
+                    android:textSize="14sp" />
+
+                <Spinner
+                    android:id="@+id/sp_h_country"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/bg_input_box"
+                    android:paddingHorizontal="10dp" />
+
+                <EditText
+                    android:id="@+id/et_h_city"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/bg_input_box"
+                    android:hint="Ville (ex: Paris, Lyon, Berlin)"
+                    android:paddingHorizontal="14dp"
+                    android:textColor="#1D211F"
+                    android:textSize="14sp" />
+
+                <EditText
+                    android:id="@+id/et_h_address"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/bg_input_box"
+                    android:hint="Adresse complète"
+                    android:paddingHorizontal="14dp"
+                    android:textColor="#1D211F"
+                    android:textSize="14sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:orientation="horizontal">
+
+                    <EditText
+                        android:id="@+id/et_h_rent"
+                        android:layout_width="0dp"
+                        android:layout_height="46dp"
+                        android:layout_marginEnd="8dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_input_box"
+                        android:hint="Loyer / mois"
+                        android:inputType="number"
+                        android:paddingHorizontal="14dp"
+                        android:textColor="#1D211F"
+                        android:textSize="14sp" />
+
+                    <EditText
+                        android:id="@+id/et_h_sqm"
+                        android:layout_width="0dp"
+                        android:layout_height="46dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_input_box"
+                        android:hint="Surface (m²)"
+                        android:inputType="number"
+                        android:paddingHorizontal="14dp"
+                        android:textColor="#1D211F"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <Spinner
+                    android:id="@+id/sp_h_type"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/bg_input_box"
+                    android:paddingHorizontal="10dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:orientation="horizontal">
+
+                    <EditText
+                        android:id="@+id/et_h_total_spots"
+                        android:layout_width="0dp"
+                        android:layout_height="46dp"
+                        android:layout_marginEnd="8dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_input_box"
+                        android:hint="Places totales"
+                        android:inputType="number"
+                        android:paddingHorizontal="14dp"
+                        android:textColor="#1D211F"
+                        android:textSize="14sp" />
+
+                    <EditText
+                        android:id="@+id/et_h_occ_spots"
+                        android:layout_width="0dp"
+                        android:layout_height="46dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_input_box"
+                        android:hint="Places occupées"
+                        android:inputType="number"
+                        android:paddingHorizontal="14dp"
+                        android:textColor="#1D211F"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <EditText
+                    android:id="@+id/et_h_amenities"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:background="@drawable/bg_input_box"
+                    android:hint="Équipements (ex: Meublé,Fibre Optique)"
+                    android:paddingHorizontal="14dp"
+                    android:textColor="#1D211F"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <!-- Card 3: Bailleur & Options -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="18dp"
+                android:background="@drawable/bg_card_white"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:text="BAILLEUR &amp; VALIDATION VISA"
+                    android:textColor="#6E7571"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/et_h_host_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/bg_input_box"
+                    android:hint="Nom du bailleur (attestation)"
+                    android:paddingHorizontal="14dp"
+                    android:textColor="#1D211F"
+                    android:textSize="14sp" />
+
+                <EditText
+                    android:id="@+id/et_h_host_birth"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/bg_input_box"
+                    android:hint="Date &amp; lieu de naissance bailleur"
+                    android:paddingHorizontal="14dp"
+                    android:textColor="#1D211F"
+                    android:textSize="14sp" />
+
+                <CheckBox
+                    android:id="@+id/cb_h_furnished"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:text="Logement meublé" />
+
+                <CheckBox
+                    android:id="@+id/cb_h_visa_ready"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:text="Certifié VISA-READY" />
+
+                <CheckBox
+                    android:id="@+id/cb_h_available"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:text="Visible dans le catalogue candidat" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/btn_save_housing"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_auth_button"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="Enregistrer le logement"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Barre de navigation inférieure unifiée Administrateur -->
+    <include layout="@layout/view_admin_bottom_nav" />
+</LinearLayout>

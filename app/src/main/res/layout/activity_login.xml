@@ -5,7 +5,7 @@
     android:id="@+id/login_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F8FAFC"
+    android:background="@drawable/bg_app_wallpaper"
     android:orientation="vertical"
     tools:context=".LoginActivity">
 
@@ -72,8 +72,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
-                android:text="Bon retour sur Vayasli"
-                android:textColor="#0F172A"
+                android:text="Connexion"
+                android:textColor="#1D211F"
                 android:textSize="26sp"
                 android:textStyle="bold" />
 
@@ -84,43 +84,28 @@
                 android:layout_marginBottom="20dp"
                 android:lineSpacingExtra="3dp"
                 android:text="Connectez-vous pour suivre votre dossier visa, vos logements et vos offres."
-                android:textColor="#64748B"
+                android:textColor="#6E7571"
                 android:textSize="14sp" />
 
-            <!-- Quick Seed Account Selector Pills for instant RBAC Demo -->
+            <!-- Accès rapide Administrateur -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
+                android:gravity="end"
                 android:orientation="horizontal">
 
                 <TextView
-                    android:id="@+id/btn_demo_candidat"
-                    android:layout_width="0dp"
-                    android:layout_height="34dp"
-                    android:layout_marginEnd="6dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_auth_card"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center"
-                    android:text="Démo Candidat"
-                    android:textColor="#1D4ED8"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
-
-                <TextView
                     android:id="@+id/btn_demo_admin"
-                    android:layout_width="0dp"
+                    android:layout_width="wrap_content"
                     android:layout_height="34dp"
-                    android:layout_marginStart="6dp"
-                    android:layout_weight="1"
                     android:background="@drawable/bg_auth_card"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
-                    android:text="Démo Admin (RBAC)"
-                    android:textColor="#0F172A"
+                    android:paddingHorizontal="14dp"
+                    android:text="Connexion rapide Admin"
+                    android:textColor="#1D4ED8"
                     android:textSize="11sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -152,7 +137,7 @@
                     android:layout_marginBottom="8dp"
                     android:letterSpacing="0.06"
                     android:text="EMAIL"
-                    android:textColor="#64748B"
+                    android:textColor="#6E7571"
                     android:textSize="11sp"
                     android:textStyle="bold" />
 
@@ -181,40 +166,21 @@
                         android:hint="nom@exemple.com"
                         android:importantForAutofill="yes"
                         android:inputType="textEmailAddress"
-                        android:textColor="#0F172A"
-                        android:textColorHint="#94A3B8"
+                        android:textColor="#1D211F"
+                        android:textColorHint="#969C99"
                         android:textSize="15sp" />
                 </LinearLayout>
 
-                <!-- MOT DE PASSE Label + Forgot Password Link -->
-                <LinearLayout
+                <!-- MOT DE PASSE Label -->
+                <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="8dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:letterSpacing="0.06"
-                        android:text="MOT DE PASSE"
-                        android:textColor="#64748B"
-                        android:textSize="11sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/btn_forgot_password"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:text="Mot de passe oublié ?"
-                        android:textColor="#1D4ED8"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
+                    android:letterSpacing="0.06"
+                    android:text="MOT DE PASSE"
+                    android:textColor="#6E7571"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -241,8 +207,8 @@
                         android:hint="••••••••"
                         android:importantForAutofill="yes"
                         android:inputType="textPassword"
-                        android:textColor="#0F172A"
-                        android:textColorHint="#94A3B8"
+                        android:textColor="#1D211F"
+                        android:textColorHint="#969C99"
                         android:textSize="15sp" />
 
                     <ImageView
@@ -266,14 +232,6 @@
                     android:focusable="true"
                     android:gravity="center"
                     android:orientation="horizontal">
-
-                    <ProgressBar
-                        android:id="@+id/progress_login"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:layout_marginEnd="10dp"
-                        android:indeterminateTint="#FFFFFF"
-                        android:visibility="gone" />
 
                     <TextView
                         android:id="@+id/tv_login_btn_label"
@@ -307,7 +265,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Pas encore de compte ? "
-                    android:textColor="#64748B"
+                    android:textColor="#6E7571"
                     android:textSize="14sp" />
 
                 <TextView

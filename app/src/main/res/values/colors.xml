@@ -3,42 +3,42 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- Brand & Primary Colors -->
-    <color name="primary">#2855D9</color>
-    <color name="primary_dark">#1D4ED8</color>
-    <color name="primary_navy">#132654</color>
-    <color name="primary_soft_bg">#EBF1FF</color>
-    <color name="primary_light_bg">#1A2855D9</color>
-    <color name="primary_border_tint">#332855D9</color>
-    <color name="progress_inactive">#CCD9F5</color>
+    <!-- Vayasli Logo Blue Palette -->
+    <color name="primary">#1D4ED8</color>
+    <color name="primary_dark">#1E40AF</color>
+    <color name="primary_navy">#0F2342</color>
+    <color name="primary_soft_bg">#EFF6FF</color>
+    <color name="primary_light_bg">#161D4ED8</color>
+    <color name="primary_border_tint">#331D4ED8</color>
+    <color name="progress_inactive">#D5E2FB</color>
 
-    <!-- Status Colors -->
-    <color name="success">#10B981</color>
-    <color name="success_dark">#059669</color>
-    <color name="success_soft_bg">#DCFCE7</color>
-    <color name="success_light_bg">#1A10B981</color>
-    <color name="amber">#F59E0B</color>
-    <color name="amber_light_bg">#1AF59E0B</color>
-    <color name="badge_red">#EF4444</color>
-    <color name="red_soft_bg">#FEE2E2</color>
-    <color name="visa_green">#10B981</color>
+    <!-- Natural Status Colors -->
+    <color name="success">#2A7B5B</color>
+    <color name="success_dark">#1F6047</color>
+    <color name="success_soft_bg">#E5F3EC</color>
+    <color name="success_light_bg">#1A2A7B5B</color>
+    <color name="amber">#C97A16</color>
+    <color name="amber_light_bg">#1AC97A16</color>
+    <color name="badge_red">#C8433A</color>
+    <color name="red_soft_bg">#FDECEB</color>
+    <color name="visa_green">#2A7B5B</color>
 
-    <!-- Surfaces & Borders -->
-    <color name="bg_light">#F5F7FB</color>
+    <!-- Clean Airy Surfaces & Borders -->
+    <color name="bg_light">#F8FAFC</color>
     <color name="surface_subtle">#F1F5F9</color>
-    <color name="card_dark">#0F172A</color>
+    <color name="card_dark">#0F2342</color>
     <color name="card_dark_sub">#1E293B</color>
-    <color name="border_light">#E4EAF3</color>
-    <color name="divider_dark">#1E293B</color>
+    <color name="border_light">#E5E7EB</color>
+    <color name="divider_dark">#2E3639</color>
 
-    <!-- Typography & Slate Scale -->
-    <color name="text_slate_900">#14233E</color>
-    <color name="text_slate_800">#1E293B</color>
-    <color name="text_slate_700">#334155</color>
-    <color name="text_slate_600">#475569</color>
-    <color name="text_slate_500">#61718A</color>
-    <color name="text_slate_400">#94A3B8</color>
-    <color name="text_slate_300">#CBD5E1</color>
-    <color name="slate_100">#F1F5F9</color>
-    <color name="slate_200">#E2E8F0</color>
+    <!-- Warm Ink Typography Scale -->
+    <color name="text_slate_900">#1D211F</color>
+    <color name="text_slate_800">#2D3330</color>
+    <color name="text_slate_700">#404744</color>
+    <color name="text_slate_600">#59605D</color>
+    <color name="text_slate_500">#727975</color>
+    <color name="text_slate_400">#969C99</color>
+    <color name="text_slate_300">#C8CCC9</color>
+    <color name="slate_100">#F1EFEA</color>
+    <color name="slate_200">#E4E0D8</color>
 </resources>

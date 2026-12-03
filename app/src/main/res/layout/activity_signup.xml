@@ -5,9 +5,9 @@
     android:id="@+id/signup_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F8FAFC"
+    android:background="@drawable/bg_app_wallpaper"
     android:orientation="vertical"
-    tools:context=".SignupActivity">
+    tools:context=".view.common.SignupActivity">
 
     <!-- Top Back Bar -->
     <LinearLayout
@@ -87,8 +87,8 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Commencez votre projet à l'étranger"
-                android:textColor="#0F172A"
+                android:text="Créer un compte"
+                android:textColor="#1D211F"
                 android:textSize="25sp"
                 android:textStyle="bold" />
 
@@ -99,7 +99,7 @@
                 android:layout_marginBottom="20dp"
                 android:lineSpacingExtra="3dp"
                 android:text="Créez votre compte candidat en quelques secondes."
-                android:textColor="#64748B"
+                android:textColor="#6E7571"
                 android:textSize="14sp" />
 
             <!-- White Rounded-2xl Card -->
@@ -129,7 +129,7 @@
                     android:layout_marginBottom="8dp"
                     android:letterSpacing="0.06"
                     android:text="NOM COMPLET"
-                    android:textColor="#64748B"
+                    android:textColor="#6E7571"
                     android:textSize="11sp"
                     android:textStyle="bold" />
 
@@ -147,7 +147,7 @@
                         android:layout_height="20dp"
                         android:contentDescription="Nom complet"
                         android:src="@drawable/ic_person"
-                        app:tint="#64748B" />
+                        app:tint="#6E7571" />
 
                     <EditText
                         android:id="@+id/et_signup_fullname"
@@ -156,11 +156,11 @@
                         android:layout_marginStart="10dp"
                         android:layout_weight="1"
                         android:background="@null"
-                        android:hint="Ex: Yasmina El Amrani"
+                        android:hint="Nom et prénom"
                         android:importantForAutofill="yes"
                         android:inputType="textPersonName|textCapWords"
-                        android:textColor="#0F172A"
-                        android:textColorHint="#94A3B8"
+                        android:textColor="#1D211F"
+                        android:textColorHint="#969C99"
                         android:textSize="15sp" />
                 </LinearLayout>
 
@@ -171,7 +171,7 @@
                     android:layout_marginBottom="8dp"
                     android:letterSpacing="0.06"
                     android:text="EMAIL"
-                    android:textColor="#64748B"
+                    android:textColor="#6E7571"
                     android:textSize="11sp"
                     android:textStyle="bold" />
 
@@ -200,8 +200,8 @@
                         android:hint="nom@exemple.com"
                         android:importantForAutofill="yes"
                         android:inputType="textEmailAddress"
-                        android:textColor="#0F172A"
-                        android:textColorHint="#94A3B8"
+                        android:textColor="#1D211F"
+                        android:textColorHint="#969C99"
                         android:textSize="15sp" />
                 </LinearLayout>
 
@@ -212,7 +212,7 @@
                     android:layout_marginBottom="8dp"
                     android:letterSpacing="0.06"
                     android:text="MOT DE PASSE"
-                    android:textColor="#64748B"
+                    android:textColor="#6E7571"
                     android:textSize="11sp"
                     android:textStyle="bold" />
 
@@ -240,8 +240,8 @@
                         android:hint="Min. 8 caractères"
                         android:importantForAutofill="no"
                         android:inputType="textPassword"
-                        android:textColor="#0F172A"
-                        android:textColorHint="#94A3B8"
+                        android:textColor="#1D211F"
+                        android:textColorHint="#969C99"
                         android:textSize="15sp" />
 
                     <ImageView
@@ -255,69 +255,15 @@
                         android:src="@drawable/ic_visibility" />
                 </LinearLayout>
 
-                <!-- Password Strength Indicator (4 Bars + Text) -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:layout_marginBottom="16dp"
-                    android:orientation="vertical">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="5dp"
-                        android:orientation="horizontal">
-
-                        <View
-                            android:id="@+id/strength_bar_1"
-                            android:layout_width="0dp"
-                            android:layout_height="match_parent"
-                            android:layout_marginEnd="6dp"
-                            android:layout_weight="1"
-                            android:background="#E2E8F0" />
-
-                        <View
-                            android:id="@+id/strength_bar_2"
-                            android:layout_width="0dp"
-                            android:layout_height="match_parent"
-                            android:layout_marginEnd="6dp"
-                            android:layout_weight="1"
-                            android:background="#E2E8F0" />
-
-                        <View
-                            android:id="@+id/strength_bar_3"
-                            android:layout_width="0dp"
-                            android:layout_height="match_parent"
-                            android:layout_marginEnd="6dp"
-                            android:layout_weight="1"
-                            android:background="#E2E8F0" />
-
-                        <View
-                            android:id="@+id/strength_bar_4"
-                            android:layout_width="0dp"
-                            android:layout_height="match_parent"
-                            android:layout_weight="1"
-                            android:background="#E2E8F0" />
-                    </LinearLayout>
-
-                    <TextView
-                        android:id="@+id/tv_password_strength"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="Force du mot de passe : En attente"
-                        android:textColor="#64748B"
-                        android:textSize="11sp" />
-                </LinearLayout>
-
                 <!-- CONFIRMER LE MOT DE PASSE -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
                     android:layout_marginBottom="8dp"
                     android:letterSpacing="0.06"
                     android:text="CONFIRMER LE MOT DE PASSE"
-                    android:textColor="#64748B"
+                    android:textColor="#6E7571"
                     android:textSize="11sp"
                     android:textStyle="bold" />
 
@@ -346,8 +292,8 @@
                         android:hint="Répétez le mot de passe"
                         android:importantForAutofill="no"
                         android:inputType="textPassword"
-                        android:textColor="#0F172A"
-                        android:textColorHint="#94A3B8"
+                        android:textColor="#1D211F"
+                        android:textColorHint="#969C99"
                         android:textSize="15sp" />
 
                     <ImageView
@@ -361,16 +307,29 @@
                         android:src="@drawable/ic_visibility" />
                 </LinearLayout>
 
-                <!-- Terms & Privacy Checkbox -->
-                <CheckBox
-                    android:id="@+id/cb_accept_terms"
+                <!-- Case à cocher : Acceptation des conditions d'utilisation -->
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="18dp"
-                    android:buttonTint="#1D4ED8"
-                    android:text="J'accepte les conditions d'utilisation et la politique de confidentialité de Vayasli."
-                    android:textColor="#64748B"
-                    android:textSize="12sp" />
+                    android:background="@drawable/bg_input_box"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="10dp">
+
+                    <androidx.appcompat.widget.AppCompatCheckBox
+                        android:id="@+id/cb_accept_terms"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:button="@drawable/selector_checkbox_vayasli"
+                        android:lineSpacingExtra="2dp"
+                        android:paddingStart="10dp"
+                        android:text="J'accepte les conditions d'utilisation et la politique de confidentialité de Vayasli."
+                        android:textColor="#334155"
+                        android:textSize="12.5sp"
+                        app:buttonTint="@null" />
+                </LinearLayout>
 
                 <!-- Submit Button (#1D4ED8) -->
                 <LinearLayout
@@ -382,14 +341,6 @@
                     android:focusable="true"
                     android:gravity="center"
                     android:orientation="horizontal">
-
-                    <ProgressBar
-                        android:id="@+id/progress_signup"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:layout_marginEnd="10dp"
-                        android:indeterminateTint="#FFFFFF"
-                        android:visibility="gone" />
 
                     <TextView
                         android:id="@+id/tv_signup_btn_label"
@@ -423,7 +374,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Déjà inscrit ? "
-                    android:textColor="#64748B"
+                    android:textColor="#6E7571"
                     android:textSize="14sp" />
 
                 <TextView

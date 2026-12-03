@@ -35,46 +35,6 @@
                 android:src="@drawable/ic_chevron_left"
                 app:tint="@color/text_slate_900" />
         </FrameLayout>
-
-        <View
-            android:layout_width="0dp"
-            android:layout_height="1dp"
-            android:layout_weight="1" />
-
-        <FrameLayout
-            android:id="@+id/btn_share"
-            android:layout_width="38dp"
-            android:layout_height="38dp"
-            android:layout_marginEnd="10dp"
-            android:background="@drawable/bg_card_white"
-            android:clickable="true"
-            android:focusable="true">
-
-            <ImageView
-                android:layout_width="18dp"
-                android:layout_height="18dp"
-                android:layout_gravity="center"
-                android:contentDescription="Share"
-                android:src="@drawable/ic_share" />
-        </FrameLayout>
-
-        <FrameLayout
-            android:id="@+id/btn_favorite"
-            android:layout_width="38dp"
-            android:layout_height="38dp"
-            android:background="@drawable/bg_card_white"
-            android:clickable="true"
-            android:focusable="true">
-
-            <ImageView
-                android:id="@+id/ic_detail_favorite"
-                android:layout_width="18dp"
-                android:layout_height="18dp"
-                android:layout_gravity="center"
-                android:contentDescription="Favorite"
-                android:src="@drawable/ic_favorite_border"
-                app:tint="@color/text_slate_900" />
-        </FrameLayout>
     </LinearLayout>
 
     <!-- Scrollable Coliving Full Page (Combines Hero + Colocs + Map) -->
@@ -106,7 +66,7 @@
                     android:layout_height="match_parent"
                     android:contentDescription="@string/card2_title"
                     android:scaleType="centerCrop"
-                    android:src="@drawable/img_apartment_marais" />
+                    android:src="@drawable/photo_housing_bastille" />
 
                 <FrameLayout
                     android:id="@+id/btn_gallery_prev"
@@ -596,58 +556,13 @@
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- Rating Card -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:background="@drawable/bg_card_white"
-                android:orientation="vertical"
-                android:padding="14dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="★★★★★  4.8 (24 avis)"
-                    android:textColor="@color/text_slate_900"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="&quot;Logement parfait pour mon arrivée en France.&quot;"
-                    android:textColor="@color/text_slate_600"
-                    android:textSize="12sp"
-                    android:textStyle="italic" />
-            </LinearLayout>
-
-            <!-- Bottom Action Row (Chat + Réserver pour visa) -->
+            <!-- Bottom Action Row (Demande de logement) -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
-
-                <FrameLayout
-                    android:id="@+id/btn_chat_host"
-                    android:layout_width="52dp"
-                    android:layout_height="52dp"
-                    android:layout_marginEnd="10dp"
-                    android:background="@drawable/bg_card_white"
-                    android:clickable="true"
-                    android:focusable="true">
-
-                    <ImageView
-                        android:layout_width="22dp"
-                        android:layout_height="22dp"
-                        android:layout_gravity="center"
-                        android:contentDescription="Chat"
-                        android:src="@drawable/ic_chat"
-                        app:tint="@color/text_slate_900" />
-                </FrameLayout>
 
                 <LinearLayout
                     android:id="@+id/btn_reserve_visa"

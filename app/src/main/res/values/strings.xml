@@ -81,17 +81,17 @@
     <string name="visa_applied">En cours</string>
     <string name="visa_granted">Accordé</string>
 
-    <!-- Dashboard (100% Français) -->
-    <string name="welcome_back">Bon retour,</string>
-    <string name="user_name">Alex Rivera</string>
-    <string name="visa_readiness">Préparation Visa</string>
+    <!-- Dashboard (100% Français naturel) -->
+    <string name="welcome_back">Bonjour,</string>
+    <string name="user_name">Candidat</string>
+    <string name="visa_readiness">Mon dossier visa</string>
     <string name="percent_65">65% complété</string>
     <string name="percent_65_val">65%</string>
-    <string name="next_step_label">Prochaine étape :</string>
-    <string name="next_step_action">Envoyer le relevé bancaire pour vérification</string>
-    <string name="btn_upload_now">TÉLÉVERSER</string>
-    <string name="task_checklist">Liste des tâches</string>
-    <string name="see_all_en">Voir tout</string>
+    <string name="next_step_label">À faire ensuite :</string>
+    <string name="next_step_action">Envoyer le relevé bancaire</string>
+    <string name="btn_upload_now">Ajouter</string>
+    <string name="task_checklist">Pièces à fournir</string>
+    <string name="see_all_en">Tout voir</string>
     <string name="task_id_verif">Vérification d\'identité</string>
     <string name="task_id_sub">Approuvé il y a 2 jours</string>
     <string name="task_health">Assurance santé</string>
@@ -111,10 +111,10 @@
     <!-- Housing Search (100% Français) -->
     <string name="housing_in_paris">Logements à Paris</string>
     <string name="units_found">124 logements disponibles</string>
-    <string name="visa_friendly">Compatible Visa</string>
+    <string name="visa_friendly">Éligible visa</string>
     <string name="filter_price">Prix</string>
     <string name="filter_city">Ville</string>
-    <string name="visa_ready">VISA-READY</string>
+    <string name="visa_ready">Certifié</string>
     <string name="external_ad">Annonce externe</string>
     <string name="gen_proof">Générer preuve logement</string>
     <string name="show_map">Voir la carte</string>

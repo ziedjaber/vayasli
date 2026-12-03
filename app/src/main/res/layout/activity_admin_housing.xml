@@ -5,7 +5,7 @@
     android:id="@+id/admin_housing_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F8FAFC"
+    android:background="@color/bg_light"
     android:orientation="vertical"
     tools:context=".AdminHousingActivity">
 
@@ -47,18 +47,16 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:letterSpacing="0.06"
-                android:text="ADMINISTRATION • LOGEMENTS"
-                android:textColor="#1D4ED8"
-                android:textSize="10sp"
-                android:textStyle="bold" />
+                android:text="Administration"
+                android:textColor="#6E7571"
+                android:textSize="12sp" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Gestion Logements Visa-Ready"
-                android:textColor="#0F172A"
-                android:textSize="18sp"
+                android:text="Logements"
+                android:textColor="#1D211F"
+                android:textSize="19sp"
                 android:textStyle="bold" />
         </LinearLayout>
     </LinearLayout>
@@ -105,7 +103,7 @@
                     android:layout_marginStart="10dp"
                     android:layout_weight="1"
                     android:text="Suivi des Réservations Visa"
-                    android:textColor="#0F172A"
+                    android:textColor="#1D211F"
                     android:textSize="14sp"
                     android:textStyle="bold" />
 
@@ -152,7 +150,7 @@
                 android:layout_marginBottom="12dp"
                 android:letterSpacing="0.05"
                 android:text="LOGEMENTS ENREGISTRÉS (0)"
-                android:textColor="#64748B"
+                android:textColor="#6E7571"
                 android:textSize="11sp"
                 android:textStyle="bold" />
 

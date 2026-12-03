@@ -382,7 +382,7 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- Bookmark + POSTULER Row -->
+            <!-- POSTULER Row -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -390,23 +390,6 @@
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:padding="12dp">
-
-                <FrameLayout
-                    android:id="@+id/btn_bookmark"
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
-                    android:layout_marginEnd="12dp"
-                    android:background="@drawable/bg_input_box"
-                    android:clickable="true"
-                    android:focusable="true">
-
-                    <ImageView
-                        android:layout_width="22dp"
-                        android:layout_height="22dp"
-                        android:layout_gravity="center"
-                        android:contentDescription="Bookmark"
-                        android:src="@drawable/ic_bookmark_border" />
-                </FrameLayout>
 
                 <TextView
                     android:id="@+id/btn_postuler"

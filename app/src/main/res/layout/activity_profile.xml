@@ -9,52 +9,58 @@
     android:orientation="vertical"
     tools:context=".ProfileActivity">
 
-    <!-- Top Back Row -->
+    <!-- Top Simple Header -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:elevation="2dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingHorizontal="20dp"
-        android:paddingTop="16dp"
-        android:paddingBottom="4dp">
+        android:paddingVertical="14dp">
 
         <FrameLayout
             android:id="@+id/btn_back"
-            android:layout_width="38dp"
-            android:layout_height="38dp"
-            android:background="@drawable/bg_card_white"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginEnd="12dp"
+            android:background="@drawable/bg_auth_card"
             android:clickable="true"
             android:focusable="true">
 
             <ImageView
-                android:layout_width="20dp"
-                android:layout_height="20dp"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
                 android:layout_gravity="center"
-                android:contentDescription="Back"
+                android:contentDescription="Retour"
                 android:src="@drawable/ic_chevron_left"
                 app:tint="@color/primary" />
         </FrameLayout>
 
-        <View
+        <TextView
             android:layout_width="0dp"
-            android:layout_height="1dp"
-            android:layout_weight="1" />
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Mon Profil"
+            android:textColor="@color/text_slate_900"
+            android:textSize="19sp"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/tv_profile_role_badge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="@drawable/bg_pill_badge"
-            android:paddingHorizontal="12dp"
-            android:paddingVertical="5dp"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="4dp"
             android:text="CANDIDAT"
             android:textColor="@color/primary"
-            android:textSize="11sp"
+            android:textSize="10sp"
             android:textStyle="bold" />
     </LinearLayout>
 
-    <!-- Scrollable Profile Content -->
+    <!-- Scrollable Simple Profile Body -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -66,24 +72,25 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingHorizontal="20dp"
-            android:paddingBottom="24dp">
+            android:padding="20dp">
 
-            <!-- Centered User Avatar & Identity -->
+            <!-- Carte Identité + Avatar Circulaire -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="18dp"
+                android:background="@drawable/bg_card_white"
                 android:gravity="center_horizontal"
                 android:orientation="vertical"
-                android:paddingVertical="8dp">
+                android:padding="20dp">
 
                 <androidx.cardview.widget.CardView
                     android:id="@+id/btn_change_avatar"
-                    android:layout_width="90dp"
-                    android:layout_height="90dp"
+                    android:layout_width="88dp"
+                    android:layout_height="88dp"
                     android:clickable="true"
                     android:focusable="true"
-                    app:cardCornerRadius="45dp"
+                    app:cardCornerRadius="44dp"
                     app:cardElevation="3dp">
 
                     <ImageView
@@ -99,7 +106,7 @@
                     android:id="@+id/tv_change_avatar_label"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="8dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:padding="4dp"
@@ -112,55 +119,44 @@
                     android:id="@+id/tv_profile_name"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:text="Yasmina"
+                    android:layout_marginTop="6dp"
+                    android:text="Candidat"
                     android:textColor="@color/text_slate_900"
-                    android:textSize="22sp"
+                    android:textSize="20sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/tv_profile_email"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:background="@drawable/bg_card_white"
-                    android:paddingHorizontal="14dp"
-                    android:paddingVertical="5dp"
+                    android:layout_marginTop="4dp"
                     android:text="Maroc  →  Paris"
-                    android:textColor="@color/text_slate_700"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
+                    android:textColor="@color/text_slate_600"
+                    android:textSize="13sp" />
 
                 <TextView
                     android:id="@+id/tv_profile_status"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="Statut : Prêt pour le visa"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_pill_badge"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="4dp"
+                    android:text="Dossier Visa : 65%"
                     android:textColor="@color/primary"
                     android:textSize="12sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- Section: MON COMPTE (SQLite Self-CRUD) -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:layout_marginBottom="8dp"
-                android:letterSpacing="0.06"
-                android:text="MON COMPTE"
-                android:textColor="@color/text_slate_500"
-                android:textSize="11sp"
-                android:textStyle="bold" />
-
+            <!-- Section unique : MON COMPTE -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
                 android:background="@drawable/bg_card_white"
-                android:orientation="vertical">
+                android:orientation="vertical"
+                android:paddingVertical="4dp">
 
-                <!-- Edit Own Profile Row -->
                 <LinearLayout
                     android:id="@+id/row_edit_profile"
                     android:layout_width="match_parent"
@@ -171,187 +167,81 @@
                     android:orientation="horizontal"
                     android:paddingHorizontal="16dp">
 
-                    <FrameLayout
-                        android:layout_width="34dp"
-                        android:layout_height="34dp"
-                        android:background="@drawable/bg_icon_blue">
-
-                        <ImageView
-                            android:layout_width="18dp"
-                            android:layout_height="18dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="Modifier mon profil"
-                            android:src="@drawable/ic_person"
-                            app:tint="@color/primary" />
-                    </FrameLayout>
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:contentDescription="Modifier compte"
+                        android:src="@drawable/ic_person"
+                        app:tint="@color/primary" />
 
                     <TextView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="12dp"
                         android:layout_weight="1"
-                        android:text="Modifier mes informations &amp; mot de passe"
+                        android:text="Modifier mes informations"
                         android:textColor="@color/text_slate_900"
                         android:textSize="14sp"
                         android:textStyle="bold" />
 
                     <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:contentDescription="Next"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:contentDescription="Ouvrir"
                         android:src="@drawable/ic_chevron_right" />
                 </LinearLayout>
 
                 <View
-                    android:id="@+id/divider_edit_mobility"
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginHorizontal="16dp"
-                    android:background="@color/slate_100" />
+                    android:background="#EFECE6" />
 
-                <!-- Edit Mobility Profile Row (PATCH /api/profile for CANDIDAT) -->
                 <LinearLayout
                     android:id="@+id/row_edit_mobility_profile"
                     android:layout_width="match_parent"
-                    android:layout_height="56dp"
+                    android:layout_height="60dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
                     android:paddingHorizontal="16dp">
 
-                    <FrameLayout
-                        android:layout_width="34dp"
-                        android:layout_height="34dp"
-                        android:background="@drawable/bg_icon_blue">
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:contentDescription="Projet mobilité"
+                        android:src="@drawable/ic_travel_explore"
+                        app:tint="@color/primary" />
 
-                        <ImageView
-                            android:layout_width="18dp"
-                            android:layout_height="18dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="Projet de mobilité"
-                            android:src="@drawable/ic_travel_explore"
-                            app:tint="@color/primary" />
-                    </FrameLayout>
-
-                    <TextView
-                        android:id="@+id/tv_mobility_summary"
+                    <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="12dp"
                         android:layout_weight="1"
-                        android:text="Modifier mon projet de mobilité"
-                        android:textColor="@color/text_slate_900"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Mon projet de mobilité"
+                            android:textColor="@color/text_slate_900"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tv_mobility_summary"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="France • Paris • 1200€/mois"
+                            android:textColor="@color/text_slate_500"
+                            android:textSize="12sp" />
+                    </LinearLayout>
 
                     <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:contentDescription="Next"
-                        android:src="@drawable/ic_chevron_right" />
-                </LinearLayout>
-
-                <!-- Admin Panel Shortcut (Visible ONLY if role == ADMIN) -->
-                <LinearLayout
-                    android:id="@+id/row_open_admin_panel"
-                    android:layout_width="match_parent"
-                    android:layout_height="56dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="16dp"
-                    android:visibility="gone">
-
-                    <FrameLayout
-                        android:layout_width="34dp"
-                        android:layout_height="34dp"
-                        android:background="@drawable/bg_icon_green">
-
-                        <ImageView
-                            android:layout_width="18dp"
-                            android:layout_height="18dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="Administration"
-                            android:src="@drawable/ic_shield_lock"
-                            app:tint="@color/success" />
-                    </FrameLayout>
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="12dp"
-                        android:layout_weight="1"
-                        android:text="Gestion des utilisateurs (Admin)"
-                        android:textColor="@color/primary"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-
-                    <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:contentDescription="Next"
-                        android:src="@drawable/ic_chevron_right" />
-                </LinearLayout>
-            </LinearLayout>
-
-            <!-- Section: FAVORIS -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:layout_marginBottom="8dp"
-                android:letterSpacing="0.06"
-                android:text="FAVORIS"
-                android:textColor="@color/text_slate_500"
-                android:textSize="11sp"
-                android:textStyle="bold" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/bg_card_white"
-                android:orientation="vertical">
-
-                <LinearLayout
-                    android:id="@+id/row_my_favorites"
-                    android:layout_width="match_parent"
-                    android:layout_height="56dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="16dp">
-
-                    <FrameLayout
-                        android:layout_width="34dp"
-                        android:layout_height="34dp"
-                        android:background="@drawable/bg_icon_amber">
-
-                        <ImageView
-                            android:layout_width="18dp"
-                            android:layout_height="18dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="Favoris"
-                            android:src="@drawable/ic_favorite"
-                            app:tint="@color/badge_red" />
-                    </FrameLayout>
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="12dp"
-                        android:layout_weight="1"
-                        android:text="Mes Favoris"
-                        android:textColor="@color/text_slate_900"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-
-                    <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:contentDescription="Next"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:contentDescription="Ouvrir"
                         android:src="@drawable/ic_chevron_right" />
                 </LinearLayout>
 
@@ -359,7 +249,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginHorizontal="16dp"
-                    android:background="@color/slate_100" />
+                    android:background="#EFECE6" />
 
                 <LinearLayout
                     android:id="@+id/row_my_documents"
@@ -371,199 +261,75 @@
                     android:orientation="horizontal"
                     android:paddingHorizontal="16dp">
 
-                    <FrameLayout
-                        android:layout_width="34dp"
-                        android:layout_height="34dp"
-                        android:background="@drawable/bg_icon_blue">
-
-                        <ImageView
-                            android:layout_width="18dp"
-                            android:layout_height="18dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="Mes Documents"
-                            android:src="@drawable/ic_description"
-                            app:tint="@color/primary" />
-                    </FrameLayout>
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:contentDescription="Documents"
+                        android:src="@drawable/ic_description"
+                        app:tint="@color/primary" />
 
                     <TextView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="12dp"
                         android:layout_weight="1"
-                        android:text="Mes Documents"
+                        android:text="Mes Documents Visa (PDF)"
                         android:textColor="@color/text_slate_900"
                         android:textSize="14sp"
                         android:textStyle="bold" />
 
                     <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:contentDescription="Next"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:contentDescription="Ouvrir"
                         android:src="@drawable/ic_chevron_right" />
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- Section: ASSISTANCE -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:layout_marginBottom="8dp"
-                android:letterSpacing="0.06"
-                android:text="ASSISTANCE"
-                android:textColor="@color/text_slate_500"
-                android:textSize="11sp"
-                android:textStyle="bold" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/bg_card_white"
-                android:orientation="vertical">
-
-                <LinearLayout
-                    android:id="@+id/row_help_center"
-                    android:layout_width="match_parent"
-                    android:layout_height="54dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="16dp">
-
-                    <ImageView
-                        android:layout_width="22dp"
-                        android:layout_height="22dp"
-                        android:contentDescription="Centre d'aide"
-                        android:src="@drawable/ic_help_outline" />
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="12dp"
-                        android:layout_weight="1"
-                        android:text="Centre d'aide"
-                        android:textColor="@color/text_slate_900"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-
-                    <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:contentDescription="Next"
-                        android:src="@drawable/ic_chevron_right" />
-                </LinearLayout>
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginHorizontal="16dp"
-                    android:background="@color/slate_100" />
-
-                <LinearLayout
-                    android:id="@+id/row_privacy"
-                    android:layout_width="match_parent"
-                    android:layout_height="54dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="16dp">
-
-                    <ImageView
-                        android:layout_width="22dp"
-                        android:layout_height="22dp"
-                        android:contentDescription="Confidentialité"
-                        android:src="@drawable/ic_shield_lock" />
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="12dp"
-                        android:layout_weight="1"
-                        android:text="Confidentialité"
-                        android:textColor="@color/text_slate_900"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-
-                    <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:contentDescription="Next"
-                        android:src="@drawable/ic_chevron_right" />
-                </LinearLayout>
-            </LinearLayout>
-
-            <!-- Section: PASSER AU PREMIUM -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:layout_marginBottom="8dp"
-                android:letterSpacing="0.06"
-                android:text="PASSER AU PREMIUM"
-                android:textColor="@color/text_slate_500"
-                android:textSize="11sp"
-                android:textStyle="bold" />
-
+            <!-- Abonnement Premium Stripe -->
             <LinearLayout
                 android:id="@+id/row_go_premium"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="14dp"
-                android:background="@drawable/bg_card_cta"
+                android:layout_height="56dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_card_navy"
                 android:clickable="true"
                 android:focusable="true"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingHorizontal="16dp"
-                android:paddingVertical="14dp">
-
-                <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:contentDescription="Premium"
-                    android:src="@drawable/ic_workspace_premium"
-                    app:tint="@color/primary" />
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Passer au Premium"
-                        android:textColor="@color/text_slate_900"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="14,99€ / mois • Matching prioritaire &amp; docs illimités"
-                        android:textColor="@color/primary"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
+                android:paddingHorizontal="18dp">
 
                 <ImageView
                     android:layout_width="20dp"
                     android:layout_height="20dp"
-                    android:contentDescription="Next"
-                    android:src="@drawable/ic_chevron_right" />
+                    android:contentDescription="Premium"
+                    android:src="@drawable/ic_workspace_premium"
+                    app:tint="#FBBF24" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:text="Passer Premium (Stripe)"
+                    android:textColor="@color/white"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:contentDescription="Ouvrir"
+                    android:src="@drawable/ic_chevron_right"
+                    app:tint="@color/white" />
             </LinearLayout>
 
-            <!-- Logout Button -->
+            <!-- Déconnexion -->
             <LinearLayout
                 android:id="@+id/btn_logout"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:background="@drawable/bg_card_white"
+                android:layout_height="50dp"
+                android:background="@drawable/bg_error_banner"
                 android:clickable="true"
                 android:focusable="true"
                 android:gravity="center"
@@ -573,38 +339,21 @@
                     android:layout_width="18dp"
                     android:layout_height="18dp"
                     android:contentDescription="Déconnexion"
-                    android:src="@drawable/ic_logout" />
+                    android:src="@drawable/ic_logout"
+                    app:tint="#DC2626" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
                     android:text="Se déconnecter"
-                    android:textColor="@color/badge_red"
+                    android:textColor="#DC2626"
                     android:textSize="14sp"
                     android:textStyle="bold" />
             </LinearLayout>
-
-            <!-- Delete Own Account Button (Candidate Self-CRUD DELETE) -->
-            <TextView
-                android:id="@+id/btn_delete_own_account"
-                android:layout_width="match_parent"
-                android:layout_height="46dp"
-                android:layout_marginTop="10dp"
-                android:background="@drawable/bg_error_banner"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
-                android:text="Supprimer définitivement mon compte"
-                android:textColor="#DC2626"
-                android:textSize="13sp"
-                android:textStyle="bold" />
         </LinearLayout>
     </ScrollView>
 
     <!-- Barre de navigation inférieure unifiée Candidat -->
     <include layout="@layout/view_candidate_bottom_nav" />
-
-    <!-- Barre de navigation inférieure unifiée Administrateur -->
-    <include layout="@layout/view_admin_bottom_nav" />
 </LinearLayout>

@@ -5,7 +5,7 @@
     android:id="@+id/admin_docs_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F8FAFC"
+    android:background="@color/bg_light"
     android:orientation="vertical"
     tools:context=".AdminDocumentsActivity">
 
@@ -47,18 +47,16 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:letterSpacing="0.06"
-                android:text="ADMINISTRATION • VISA"
-                android:textColor="#1D4ED8"
-                android:textSize="10sp"
-                android:textStyle="bold" />
+                android:text="Administration"
+                android:textColor="#6E7571"
+                android:textSize="12sp" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Vérification des Documents"
-                android:textColor="#0F172A"
-                android:textSize="18sp"
+                android:text="Vérification des documents"
+                android:textColor="#1D211F"
+                android:textSize="19sp"
                 android:textStyle="bold" />
         </LinearLayout>
     </LinearLayout>
@@ -116,7 +114,7 @@
                         android:gravity="center"
                         android:paddingHorizontal="14dp"
                         android:text="Validés"
-                        android:textColor="#10B981"
+                        android:textColor="#2A7B5B"
                         android:textSize="12sp"
                         android:textStyle="bold" />
 
@@ -158,7 +156,7 @@
                 android:layout_marginBottom="12dp"
                 android:letterSpacing="0.05"
                 android:text="DOCUMENTS À VÉRIFIER (0)"
-                android:textColor="#64748B"
+                android:textColor="#6E7571"
                 android:textSize="11sp"
                 android:textStyle="bold" />
 
